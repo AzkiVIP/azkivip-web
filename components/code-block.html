@@ -9,7 +9,7 @@
 .code-block__copy[data-copied="true"]{color:var(--success)}
 .code-block__copy[data-copied="true"] .code-block__copy-icon{display:none}
 .code-block__copy[data-copied="true"] .code-block__check{display:block}
-.code-block__pre{overflow:auto;margin:0;padding:16px;color:var(--code-text);font:12px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2}
+.code-block__pre{overflow:auto;margin:0;padding:16px;color:var(--code-text);font:12px/1.7 var(--font-body);tab-size:2}
 .code-block__pre code{font:inherit;white-space:pre}
 </style>
 <template data-component="code-block"><section class="code-block"><div class="code-block__header"><span class="code-block__language" data-slot="language">JavaScript</span><button class="code-block__copy" type="button" data-action="copy-code" aria-label="Copy code" title="Copy code"><svg class="code-block__copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="code-block__check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg><span>Copy</span></button></div><pre class="code-block__pre"><code data-slot="code">const greeting = "Hello, world!";
