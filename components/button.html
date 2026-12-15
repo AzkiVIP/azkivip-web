@@ -1,0 +1,13 @@
+<style>
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;background:var(--primary);color:var(--text);font:600 13px/1 var(--font-body);cursor:pointer;transition:background-color 160ms,border-color 160ms,color 160ms}
+.button:hover:not(:disabled){background:var(--primary-hover)}
+.button[data-variant="secondary"]{border-color:var(--border-strong);background:var(--surface)}
+.button[data-variant="secondary"]:hover:not(:disabled){border-color:var(--border-hover);background:var(--surface-hover)}
+.button[data-variant="tertiary"]{border-color:transparent;background:transparent;color:var(--muted-text)}
+.button[data-variant="tertiary"]:hover:not(:disabled){background:var(--surface-hover);color:var(--text)}
+.button[data-variant="danger"]{background:var(--error)}
+.button:disabled{cursor:not-allowed;opacity:.48}
+@media(prefers-reduced-motion:reduce){.button{transition:none}}
+</style>
+<template data-component="button"><button class="button" type="button" data-variant="primary"><span data-slot="label">Button</span></button></template>
+<template data-preview><section class="component-preview"><h2 class="component-preview__title">Buttons</h2><div class="component-preview__content"><button class="button">Primary action</button><button class="button" data-variant="secondary">Secondary</button><button class="button" data-variant="tertiary">Tertiary</button><button class="button" data-variant="danger">Destructive</button><button class="button" disabled>Disabled</button></div></section></template>
