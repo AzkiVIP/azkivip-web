@@ -47,7 +47,7 @@ document.querySelector("#target").append(button, project);
 window.AzkiComponents.bindInteractions(document.querySelector("#target"));
 ```
 
-The renderer supports text `slots`, `variant`, `href`, `placeholder`, `type`, `value`, `disabled`, `imageUrl`/`imageAlt`, and `className`. Use `bindInteractions(root)` for custom select, navbar toggles, tabs, accordion, dropdown, toast dismissal, and code-copy behavior.
+The renderer supports text `slots`, `variant`, `href`, `placeholder`, `type`, `value`, `disabled`, `imageUrl`/`imageAlt`, and `className`. Use `bindInteractions(root)` for custom select, navbar toggles (including mobile outside-click and Escape close), carousel controls, tabs, accordion, dropdown, toast dismissal, and code-copy behavior.
 
 For code blocks, pass source through the `code` slot:
 
@@ -66,7 +66,7 @@ Clipboard copying requires the browser Clipboard API, normally available on HTTP
 
 - **Core:** Button, IconButton, Badge, Divider.
 - **Navigation:** Navbar, Navbar Mobile.
-- **Cards:** Works Card (`work-card.html`), Project Card (`project-card.html`).
+- **Cards and media:** Works Card (`work-card.html`), Project Card (`project-card.html`), Carousel (`carousel.html`).
 - **Brand and footer:** Footer, Footer Mobile, Social Links.
 - **Forms:** Input, Textarea, Select, Checkbox, Radio, Switch.
 - **Feedback and utility:** Toast, Skeleton, Tabs, Accordion, Dropdown, Tooltip, Code Block.
