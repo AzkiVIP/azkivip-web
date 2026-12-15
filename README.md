@@ -47,7 +47,7 @@ document.querySelector("#target").append(button, project);
 window.AzkiComponents.bindInteractions(document.querySelector("#target"));
 ```
 
-The renderer supports text `slots`, `variant`, `href`, `placeholder`, `type`, `value`, `disabled`, `imageUrl`/`imageAlt`, and `className`. Use `bindInteractions(root)` for custom select, navbar toggles (including mobile outside-click and Escape close), carousel controls, tabs, accordion, dropdown, toast dismissal, and code-copy behavior.
+The renderer supports text `slots`, `variant`, `href`, `placeholder`, `type`, `value`, `disabled`, `imageUrl`/`imageAlt`, and `className`. Use `bindInteractions(root)` for custom select, navbar toggles (including mobile outside-click and Escape close), carousel controls with touch scrolling and snap alignment, tabs, accordion, dropdown, toast dismissal, and code-copy behavior.
 
 For code blocks, pass source through the `code` slot:
 
@@ -71,6 +71,6 @@ Clipboard copying requires the browser Clipboard API, normally available on HTTP
 - **Forms:** Input, Textarea, Select, Checkbox, Radio, Switch.
 - **Feedback and utility:** Toast, Skeleton, Tabs, Accordion, Dropdown, Tooltip, Code Block.
 
-Works cards are image-led with the title at the bottom-left. Gallery entries should reuse the Works card design; there is no separate Gallery component. Project cards carry the project icon placeholder, publish/update time, tags, description, thumbnail, and either paid pricing or a Free state. Desktop and mobile navigation/footer are separate components rather than viewport-switched versions.
+Works cards are image-led with the title at the bottom-left. Gallery entries should reuse the Works card design; there is no separate Gallery component. Project cards carry publish/update time, tags, description, thumbnail, and either paid pricing or a Free state. Desktop and mobile navigation/footer are separate components rather than viewport-switched versions.
 
-The logo placeholders in navigation and footer are intentionally empty, square (1:1), and have no border radius. Replace their contents with the approved SVG when ready.
+The logo placeholders in navigation and footer are intentionally empty, square (1:1), and have no border radius. The AzkiVIP wordmark appears beside the navigation logo placeholder. Replace the logo placeholder with the approved SVG when ready.
