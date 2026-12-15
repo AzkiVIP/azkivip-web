@@ -1,11 +1,12 @@
 <style>
-.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid transparent;border-radius:8px;background:var(--primary);color:var(--text);font:600 13px/1 var(--font-body);cursor:pointer;transition:background-color 160ms,border-color 160ms,color 160ms}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--secondary);border-radius:8px;background:var(--primary);color:var(--text);font:600 13px/1 var(--font-body);cursor:pointer;transition:background-color 160ms,border-color 160ms,color 160ms}
 .button:hover:not(:disabled){background:var(--primary-hover)}
 .button[data-variant="secondary"]{border-color:var(--border-strong);background:var(--surface)}
 .button[data-variant="secondary"]:hover:not(:disabled){border-color:var(--border-hover);background:var(--surface-hover)}
 .button[data-variant="tertiary"]{border-color:transparent;background:transparent;color:var(--muted-text)}
 .button[data-variant="tertiary"]:hover:not(:disabled){background:var(--surface-hover);color:var(--text)}
-.button[data-variant="danger"]{background:var(--error)}
+.button[data-variant="danger"]{border-color:var(--error);background:var(--error)}
+.button[data-variant="danger"]:hover:not(:disabled){border-color:var(--error);background:var(--surface-hover);color:var(--error)}
 .button:disabled{cursor:not-allowed;opacity:.48}
 @media(prefers-reduced-motion:reduce){.button{transition:none}}
 </style>
