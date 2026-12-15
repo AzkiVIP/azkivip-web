@@ -18,6 +18,7 @@ function render(name,options={}){
  if(options.label!==undefined){const el=root.querySelector('[data-slot="label"]');if(el)el.textContent=String(options.label)}
  if(options.href&&root instanceof HTMLAnchorElement)root.href=options.href;
  if(options.placeholder){const el=root.matches("input,textarea")?root:root.querySelector("input,textarea");if(el)el.placeholder=options.placeholder}
+ if(options.type){const el=root.matches("input,button")?root:root.querySelector("input,button");if(el)el.type=options.type}
  if(options.value!==undefined){const el=root.matches("input,textarea,select")?root:root.querySelector("input,textarea,select");if(el)el.value=options.value}
  if(options.disabled!==undefined){const el=root.matches("button,input,textarea,select")?root:root.querySelector("button,input,textarea,select");if(el)el.disabled=!!options.disabled}
  if(options.imageUrl){const media=root.querySelector('[data-slot="media"]');if(media){const img=document.createElement("img");img.src=options.imageUrl;img.alt=options.imageAlt||"";img.style.cssText="width:100%;height:100%;object-fit:cover";media.replaceChildren(img)}}
