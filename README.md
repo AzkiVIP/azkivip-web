@@ -1,44 +1,76 @@
 # AzkiVIP Web Components
 
-A lightweight, framework-free component collection for the AzkiVIP website.
+A lightweight, framework-free component library for the AzkiVIP website. Each reusable component lives in its own HTML file with its CSS and preview markup.
 
 ## Structure
 
-- `index.html` — minimal preview entry point. It contains only the mount target and required assets/scripts.
+- `index.html` — minimal preview entry point; only the mount target and required assets/scripts.
 - `styles.css` — shared design tokens, typography, reset, and preview layout.
-- `component-loader.js` — reusable loader/renderer and shared interaction bindings.
-- `app.js` — loads the catalog for this preview page and mounts the component examples.
-- `components/*.html` — one component per HTML file; each file owns its component CSS, reusable `<template>`, and preview template.
+- `component-loader.js` — fetches component files, registers templates, renders instances, and binds shared interactions.
+- `app.js` — loads and mounts the component catalog for this preview page.
+- `components/*.html` — one component per file, containing a style block, a `template[data-component]`, and a `template[data-preview]`.
 
 ## Run locally
 
-Because the loader uses `fetch()`, open the project through a local HTTP server rather than `file://`.
+The loader uses `fetch()`; serve the folder over HTTP instead of opening `index.html` directly with `file://`.
 
 ```bash
 python -m http.server 8000
 ```
 
-Then open `http://localhost:8000`.
+Open `http://localhost:8000`.
 
 ## Reuse a component
 
-After `component-loader.js` is loaded, the shared renderer is available as `window.AzkiComponents`. Load only the components needed by the page:
+Load the components required by a page, render them, then append the returned DocumentFragment:
 
 ```js
-await window.AzkiComponents.loadAll(["button", "work-card"]);
+await window.AzkiComponents.loadAll(["button", "project-card"]);
 
 const button = window.AzkiComponents.render("button", {
-  label: "Save changes",
+  label: "Get started",
   variant: "secondary"
 });
 
-document.querySelector("#target").append(button);
+const project = window.AzkiComponents.render("project-card", {
+  variant: "free",
+  href: "/projects/example",
+  slots: {
+    title: "Example project",
+    description: "A short project description.",
+    date: "Updated yesterday",
+    price: "$0.00"
+  }
+});
+
+document.querySelector("#target").append(button, project);
+window.AzkiComponents.bindInteractions(document.querySelector("#target"));
 ```
 
-The renderer supports text `slots`, `variant`, `href`, `placeholder`, `type`, `value`, `disabled`, `imageUrl`/`imageAlt`, and `className`. Use `bindInteractions(root)` for the shared navbar, tabs, accordion, dropdown, and toast-dismiss behaviors.
+The renderer supports text `slots`, `variant`, `href`, `placeholder`, `type`, `value`, `disabled`, `imageUrl`/`imageAlt`, and `className`. Use `bindInteractions(root)` for custom select, navbar toggles, tabs, accordion, dropdown, toast dismissal, and code-copy behavior.
 
-## Current component set
+For code blocks, pass source through the `code` slot:
 
-Button, IconButton, Badge, Divider, Navbar, WorkCard, Footer, Input, Textarea, Select, Checkbox, Radio, Switch, Toast, Skeleton, Tabs, Accordion, Dropdown, and Tooltip.
+```js
+const snippet = window.AzkiComponents.render("code-block", {
+  slots: {
+    language: "JavaScript",
+    code: 'const message = "Hello";\\nconsole.log(message);'
+  }
+});
+```
 
-The Works and Projects card share `work-card.html`. A separate Gallery component is intentionally omitted; gallery entries can reuse the same card design. The Navbar logo slot is intentionally empty, square, and has no border radius.
+Clipboard copying requires the browser Clipboard API, normally available on HTTPS or localhost.
+
+## Component catalog
+
+- **Core:** Button, IconButton, Badge, Divider.
+- **Navigation:** Navbar, Navbar Mobile.
+- **Cards:** Works Card (`work-card.html`), Project Card (`project-card.html`).
+- **Brand and footer:** Footer, Footer Mobile, Social Links.
+- **Forms:** Input, Textarea, Select, Checkbox, Radio, Switch.
+- **Feedback and utility:** Toast, Skeleton, Tabs, Accordion, Dropdown, Tooltip, Code Block.
+
+Works cards are image-led with the title at the bottom-left. Gallery entries should reuse the Works card design; there is no separate Gallery component. Project cards carry the project icon placeholder, publish/update time, tags, description, thumbnail, and either paid pricing or a Free state. Desktop and mobile navigation/footer are separate components rather than viewport-switched versions.
+
+The logo placeholders in navigation and footer are intentionally empty, square (1:1), and have no border radius. Replace their contents with the approved SVG when ready.
