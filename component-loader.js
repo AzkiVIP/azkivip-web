@@ -43,7 +43,7 @@ function bindInteractions(root){
   }
   const a=e.target.closest("[data-action]");
   if(a)switch(a.dataset.action){
-   case "navbar-toggle":{const n=a.closest(".site-navbar"),open=n.dataset.open==="true";n.dataset.open=String(!open);a.setAttribute("aria-expanded",String(!open));break}
+   case "navbar-toggle":{const n=a.closest(".site-navbar, .site-navbar-mobile"),open=n.dataset.open==="true";n.dataset.open=String(!open);a.setAttribute("aria-expanded",String(!open));if(n.classList.contains("site-navbar-mobile"))n.querySelector(".site-navbar-mobile__menu").hidden=open;break}
    case "tab":{const list=a.closest('[role="tablist"]');list.querySelectorAll('[role="tab"]').forEach(t=>t.setAttribute("aria-selected",String(t===a)));const panel=list.nextElementSibling;if(panel?.matches('[role="tabpanel"],.tabs__panel'))panel.textContent=a.textContent.trim()+" content is selected.";break}
    case "accordion":{const open=a.getAttribute("aria-expanded")==="true";a.setAttribute("aria-expanded",String(!open));if(a.nextElementSibling)a.nextElementSibling.hidden=open;break}
    case "dropdown-toggle":{const open=a.getAttribute("aria-expanded")==="true";a.setAttribute("aria-expanded",String(!open));if(a.nextElementSibling)a.nextElementSibling.hidden=open;break}
@@ -63,4 +63,4 @@ function bindInteractions(root){
   else if(e.key==="Enter"||e.key===" "){e.preventDefault();option.click()}
  });
 }
-window.AzkiComponents={load:loadComponent,loadAll,render,mountAllPreviews,bindInteractions,names:["button","icon-button","badge","divider","navbar","work-card","project-card","footer","social-links","input","textarea","select","checkbox","radio","switch","toast","skeleton","tabs","accordion","dropdown","tooltip"]};
+window.AzkiComponents={load:loadComponent,loadAll,render,mountAllPreviews,bindInteractions,names:["button","icon-button","badge","divider","navbar","navbar-mobile","work-card","project-card","footer","social-links","input","textarea","select","checkbox","radio","switch","toast","skeleton","tabs","accordion","dropdown","tooltip"]};
