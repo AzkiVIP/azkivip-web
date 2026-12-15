@@ -25,8 +25,9 @@ function render(name,options={}){
  if(options.className)root.classList.add(options.className);return fragment;
 }
 function mountAllPreviews(target,names=[...componentRegistry.keys()]){for(const name of names){const entry=componentRegistry.get(name);if(entry)target.append(entry.preview.content.cloneNode(true))}}
+function syncCarouselControls(carousel){const track=carousel.querySelector(".carousel__content");if(!track)return;const max=track.scrollWidth-track.clientWidth;const prev=carousel.querySelector('[data-action="carousel-prev"]'),next=carousel.querySelector('[data-action="carousel-next"]');if(prev)prev.disabled=track.scrollLeft<=2;if(next)next.disabled=track.scrollLeft>=max-2}
 function bindInteractions(root){
- if(root.dataset.interactionsBound)return;root.dataset.interactionsBound="true";
+ if(root.dataset.interactionsBound)return;root.dataset.interactionsBound="true";root.querySelectorAll(".carousel").forEach(carousel=>{const track=carousel.querySelector(".carousel__content");if(track){syncCarouselControls(carousel);track.addEventListener("scroll",()=>syncCarouselControls(carousel),{passive:true})}});
  root.addEventListener("click",e=>{
   const selectTrigger=e.target.closest(".form-select");
   const selectOption=e.target.closest(".form-select__option");
@@ -45,8 +46,8 @@ function bindInteractions(root){
   const a=e.target.closest("[data-action]");
   if(a)switch(a.dataset.action){
    case "navbar-toggle":{const n=a.closest(".site-navbar, .site-navbar-mobile"),open=n.dataset.open==="true";n.dataset.open=String(!open);a.setAttribute("aria-expanded",String(!open));if(n.classList.contains("site-navbar-mobile")){n.querySelector(".site-navbar-mobile__menu").hidden=open;a.setAttribute("aria-label",open?"Open navigation":"Close navigation")}break}
-   case "carousel-prev":{const track=a.closest(".carousel").querySelector(".carousel__track");track.scrollBy({left:-track.clientWidth*.85,behavior:"smooth"});break}
-   case "carousel-next":{const track=a.closest(".carousel").querySelector(".carousel__track");track.scrollBy({left:track.clientWidth*.85,behavior:"smooth"});break}
+   case "carousel-prev":{const carousel=a.closest(".carousel"),track=carousel.querySelector(".carousel__content");track.scrollBy({left:-track.clientWidth*.9,behavior:"smooth"});break}
+   case "carousel-next":{const carousel=a.closest(".carousel"),track=carousel.querySelector(".carousel__content");track.scrollBy({left:track.clientWidth*.9,behavior:"smooth"});break}
    case "tab":{const list=a.closest('[role="tablist"]');list.querySelectorAll('[role="tab"]').forEach(t=>t.setAttribute("aria-selected",String(t===a)));const panel=list.nextElementSibling;if(panel?.matches('[role="tabpanel"],.tabs__panel'))panel.textContent=a.textContent.trim()+" content is selected.";break}
    case "accordion":{const open=a.getAttribute("aria-expanded")==="true";a.setAttribute("aria-expanded",String(!open));if(a.nextElementSibling)a.nextElementSibling.hidden=open;break}
    case "dropdown-toggle":{const open=a.getAttribute("aria-expanded")==="true";a.setAttribute("aria-expanded",String(!open));if(a.nextElementSibling)a.nextElementSibling.hidden=open;break}
