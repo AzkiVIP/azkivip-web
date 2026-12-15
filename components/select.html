@@ -1,0 +1,10 @@
+<style>
+.form-select-field{display:flex;flex-direction:column;gap:7px;width:min(100%,280px)}
+.form-select-field__label{color:var(--text);font-size:12px;font-weight:600}
+.form-select{width:100%;min-height:42px;padding:0 36px 0 12px;border:1px solid var(--border-strong);border-radius:7px;background:var(--input-background);color:var(--text);font:13px var(--font-body)}
+.form-select:hover:not(:disabled){border-color:var(--border-hover)}
+.form-select:focus{border-color:var(--primary);outline:none}
+.form-select:disabled{opacity:.5;cursor:not-allowed}
+</style>
+<template data-component="select"><label class="form-select-field"><span class="form-select-field__label" data-slot="label">Choose option</span><select class="form-select"><option value="">Select an option</option><option>Option one</option><option>Option two</option></select></label></template>
+<template data-preview><section class="component-preview"><h2 class="component-preview__title">Select</h2><div class="component-preview__content"><label class="form-select-field"><span class="form-select-field__label">Category</span><select class="form-select"><option>Select category</option><option>Render</option><option>Development</option></select></label></div></section></template>
