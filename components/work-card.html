@@ -1,15 +1,13 @@
 <style>
-.work-card{display:block;width:min(100%,340px);overflow:hidden;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:inherit;text-decoration:none;transition:border-color 160ms,background-color 160ms}
-.work-card:hover{border-color:var(--border-hover);background:var(--surface-hover)}
-.work-card__media{display:grid;place-items:center;overflow:hidden;aspect-ratio:16/10;border-bottom:1px solid var(--border);background:var(--code-background);color:var(--muted-text);font-size:12px}
-.work-card__media img{display:block;width:100%;height:100%;object-fit:cover}
-.work-card__body{padding:16px}
-.work-card__meta{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;color:var(--muted-text);font-size:11px}
-.work-card__title{margin:0;color:var(--text);font:600 17px/1.3 var(--font-heading);letter-spacing:-.02em}
-.work-card__description{margin:7px 0 0;color:var(--muted-text);font-size:12px;line-height:1.6}
-.work-card__tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.work-card__tag{padding:3px 7px;border:1px solid var(--border);border-radius:5px;color:var(--muted-text);font-size:10px}
-@media(prefers-reduced-motion:reduce){.work-card{transition:none}}
+.works-card{position:relative;display:block;width:min(100%,340px);overflow:hidden;aspect-ratio:4/5;border:1px solid var(--border);border-radius:10px;background:var(--code-background);color:var(--text);text-decoration:none;isolation:isolate}
+.works-card__media{position:absolute;inset:0;z-index:-2;display:grid;place-items:center;background:var(--surface);color:var(--muted-text);font-size:12px}
+.works-card__media img{display:block;width:100%;height:100%;object-fit:cover}
+.works-card::after{position:absolute;inset:35% 0 0;z-index:-1;background:linear-gradient(180deg,transparent,var(--background));content:""}
+.works-card__title{position:absolute;right:18px;bottom:17px;left:18px;margin:0;color:var(--text);font:600 19px/1.25 var(--font-heading);letter-spacing:-.025em}
+.works-card:hover{border-color:var(--border-hover)}
+.works-card:hover .works-card__media img{transform:scale(1.025)}
+.works-card__media img{transition:transform 220ms ease}
+@media(prefers-reduced-motion:reduce){.works-card__media img{transition:none}}
 </style>
-<template data-component="work-card"><a class="work-card" href="#"><div class="work-card__media" data-slot="media" role="img" aria-label="Artwork preview placeholder">Preview image</div><div class="work-card__body"><div class="work-card__meta"><span data-slot="category">Minecraft Render</span><span data-slot="year">2026</span></div><h3 class="work-card__title" data-slot="title">Project title</h3><p class="work-card__description" data-slot="description">A short description of the work.</p><div class="work-card__tags"><span class="work-card__tag">Blender</span><span class="work-card__tag">3D Art</span></div></div></a></template>
-<template data-preview><section class="component-preview"><h2 class="component-preview__title">Work / Project card</h2><div class="component-preview__content"><a class="work-card" href="#"><div class="work-card__media" role="img" aria-label="Artwork preview placeholder">Preview image</div><div class="work-card__body"><div class="work-card__meta"><span>Minecraft Render</span><span>2026</span></div><h3 class="work-card__title">The Forgotten Temple</h3><p class="work-card__description">A cinematic environment study focused on composition and lighting.</p><div class="work-card__tags"><span class="work-card__tag">Blender</span><span class="work-card__tag">Render</span></div></div></a></div></section></template>
+<template data-component="work-card"><a class="works-card" href="#"><div class="works-card__media" data-slot="media" role="img" aria-label="Artwork preview placeholder">Artwork preview</div><h3 class="works-card__title" data-slot="title">Work title</h3></a></template>
+<template data-preview><section class="component-preview"><h2 class="component-preview__title">Works card / Gallery item</h2><div class="component-preview__content"><a class="works-card" href="#"><div class="works-card__media" role="img" aria-label="Artwork preview placeholder">Artwork preview</div><h3 class="works-card__title">The Forgotten Temple</h3></a><a class="works-card" href="#"><div class="works-card__media" role="img" aria-label="Artwork preview placeholder">Artwork preview</div><h3 class="works-card__title">Beyond the Horizon</h3></a></div></section></template>
