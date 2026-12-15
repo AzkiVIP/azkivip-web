@@ -1,0 +1,11 @@
+<style>
+.dropdown{position:relative;display:inline-block}
+.dropdown__menu{position:absolute;z-index:5;top:calc(100% + 7px);right:0;min-width:176px;padding:5px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface)}
+.dropdown__menu[hidden]{display:none}
+.dropdown__item{display:block;width:100%;min-height:34px;padding:0 9px;border:0;border-radius:5px;background:transparent;color:var(--text);text-align:left;font-size:12px;cursor:pointer}
+.dropdown__item:hover{background:var(--surface-hover)}
+.dropdown__chevron{display:inline-grid;place-items:center;margin-left:5px;vertical-align:middle}
+.dropdown__chevron svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<template data-component="dropdown"><div class="dropdown"><button class="button" type="button" aria-expanded="false" data-action="dropdown-toggle">Options <span class="dropdown__chevron"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="dropdown__menu" hidden><button class="dropdown__item">Edit</button><button class="dropdown__item">Duplicate</button><button class="dropdown__item">Archive</button></div></div></template>
+<template data-preview><section class="component-preview"><h2 class="component-preview__title">Dropdown</h2><div class="component-preview__content"><div class="dropdown"><button class="button" data-action="dropdown-toggle" aria-expanded="false">Options <span class="dropdown__chevron"><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="dropdown__menu" hidden><button class="dropdown__item">Edit</button><button class="dropdown__item">Duplicate</button><button class="dropdown__item">Archive</button></div></div></div></section></template>
