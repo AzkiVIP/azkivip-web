@@ -1,7 +1,8 @@
 <style>
 .carousel{position:relative;width:100%;min-width:0;padding:0 42px}
 .carousel__viewport{overflow:hidden;width:100%}
-.carousel__content{display:flex;margin-left:-14px;touch-action:pan-y pinch-zoom}
+.carousel__content{display:flex;overflow-x:auto;margin-left:-14px;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y pinch-zoom}
+.carousel__content::-webkit-scrollbar{display:none}
 .carousel__item{flex:0 0 33.333333%;min-width:0;padding-left:14px;scroll-snap-align:start}
 .carousel__item-inner{height:100%;overflow:hidden;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
 .carousel__item img,.carousel__item-media{display:block;width:100%;height:170px;object-fit:cover;background:var(--raised-surface)}
