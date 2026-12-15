@@ -48,6 +48,13 @@ function bindInteractions(root){
    case "accordion":{const open=a.getAttribute("aria-expanded")==="true";a.setAttribute("aria-expanded",String(!open));if(a.nextElementSibling)a.nextElementSibling.hidden=open;break}
    case "dropdown-toggle":{const open=a.getAttribute("aria-expanded")==="true";a.setAttribute("aria-expanded",String(!open));if(a.nextElementSibling)a.nextElementSibling.hidden=open;break}
   }
+  const copyButton=e.target.closest('[data-action="copy-code"]');
+  if(copyButton){
+   const code=copyButton.closest(".code-block")?.querySelector("code");
+   if(code&&navigator.clipboard?.writeText){
+    navigator.clipboard.writeText(code.textContent).then(()=>{copyButton.dataset.copied="true";copyButton.setAttribute("aria-label","Copied");copyButton.title="Copied";copyButton.querySelector("span").textContent="Copied"}).catch(()=>{copyButton.setAttribute("aria-label","Copy failed");copyButton.title="Copy failed"});
+   }else{copyButton.setAttribute("aria-label","Clipboard unavailable");copyButton.title="Clipboard unavailable"}
+  }
   const close=e.target.closest(".toast__close");if(close)close.closest(".toast")?.remove();
   root.querySelectorAll(".dropdown__menu:not([hidden])").forEach(menu=>{const d=menu.closest(".dropdown");if(!d?.contains(e.target)){menu.hidden=true;d?.querySelector('[data-action="dropdown-toggle"]')?.setAttribute("aria-expanded","false")}});
   root.querySelectorAll(".form-select[aria-expanded='true']").forEach(trigger=>{const field=trigger.closest(".form-select-field");if(!field.contains(e.target)){trigger.setAttribute("aria-expanded","false");field.querySelector(".form-select__menu").hidden=true}});
@@ -63,4 +70,4 @@ function bindInteractions(root){
   else if(e.key==="Enter"||e.key===" "){e.preventDefault();option.click()}
  });
 }
-window.AzkiComponents={load:loadComponent,loadAll,render,mountAllPreviews,bindInteractions,names:["button","icon-button","badge","divider","navbar","navbar-mobile","work-card","project-card","footer","footer-mobile","social-links","input","textarea","select","checkbox","radio","switch","toast","skeleton","tabs","accordion","dropdown","tooltip"]};
+window.AzkiComponents={load:loadComponent,loadAll,render,mountAllPreviews,bindInteractions,names:["button","icon-button","badge","divider","navbar","navbar-mobile","work-card","project-card","footer","footer-mobile","social-links","input","textarea","select","checkbox","radio","switch","toast","skeleton","tabs","accordion","dropdown","tooltip","code-block"]};
