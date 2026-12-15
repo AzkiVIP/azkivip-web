@@ -1,0 +1,7 @@
+<style>
+.checkbox{display:inline-flex;align-items:center;gap:9px;color:var(--text);font-size:13px;cursor:pointer}
+.checkbox input{width:16px;height:16px;margin:0;accent-color:var(--primary)}
+.checkbox[data-disabled="true"]{opacity:.45;cursor:not-allowed}
+</style>
+<template data-component="checkbox"><label class="checkbox"><input type="checkbox"><span data-slot="label">Checkbox label</span></label></template>
+<template data-preview><section class="component-preview"><h2 class="component-preview__title">Checkboxes</h2><div class="component-preview__content"><label class="checkbox"><input type="checkbox"><span>Unchecked</span></label><label class="checkbox"><input type="checkbox" checked><span>Selected</span></label><label class="checkbox" data-disabled="true"><input type="checkbox" disabled><span>Disabled</span></label></div></section></template>
