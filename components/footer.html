@@ -1,0 +1,12 @@
+<style>
+.site-footer{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;padding:22px 0;border-top:1px solid var(--border)}
+.site-footer__identity{display:flex;flex-direction:column;gap:4px}
+.site-footer__name{color:var(--text);font:600 14px/1.2 var(--font-heading)}
+.site-footer__copy{color:var(--muted-text);font-size:11px}
+.site-footer__links{display:flex;flex-wrap:wrap;gap:18px;margin:0;padding:0;list-style:none}
+.site-footer__link{color:var(--muted-text);font-size:11px;text-decoration:none}
+.site-footer__link:hover{color:var(--text)}
+@media(max-width:560px){.site-footer{align-items:flex-start;flex-direction:column}}
+</style>
+<template data-component="footer"><footer class="site-footer"><div class="site-footer__identity"><span class="site-footer__name" data-slot="name">AzkiVIP</span><span class="site-footer__copy" data-slot="copyright">© 2026 AzkiVIP. All rights reserved.</span></div><ul class="site-footer__links"><li><a class="site-footer__link" href="#privacy">Privacy</a></li><li><a class="site-footer__link" href="#terms">Terms</a></li><li><a class="site-footer__link" href="#contact">Contact</a></li></ul></footer></template>
+<template data-preview><section class="component-preview"><h2 class="component-preview__title">Footer</h2><div class="component-preview__content" style="display:block"><footer class="site-footer"><div class="site-footer__identity"><span class="site-footer__name">AzkiVIP</span><span class="site-footer__copy">© 2026 AzkiVIP. All rights reserved.</span></div><ul class="site-footer__links"><li><a class="site-footer__link" href="#privacy">Privacy</a></li><li><a class="site-footer__link" href="#terms">Terms</a></li><li><a class="site-footer__link" href="#contact">Contact</a></li></ul></footer></div></section></template>
