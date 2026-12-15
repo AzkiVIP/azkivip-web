@@ -1,0 +1,8 @@
+<style>
+.icon-button{display:inline-grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer;transition:background-color 160ms,border-color 160ms}
+.icon-button:hover:not(:disabled){border-color:var(--border-hover);background:var(--surface-hover)}
+.icon-button:disabled{cursor:not-allowed;opacity:.45}
+.icon-button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<template data-component="icon-button"><button class="icon-button" type="button" aria-label="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button></template>
+<template data-preview><section class="component-preview"><h2 class="component-preview__title">Icon buttons</h2><div class="component-preview__content"><button class="icon-button" aria-label="More options"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg></button><button class="icon-button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><button class="icon-button" aria-label="Disabled" disabled><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div></section></template>
