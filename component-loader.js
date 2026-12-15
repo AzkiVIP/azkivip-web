@@ -63,4 +63,4 @@ function bindInteractions(root){
   else if(e.key==="Enter"||e.key===" "){e.preventDefault();option.click()}
  });
 }
-window.AzkiComponents={load:loadComponent,loadAll,render,mountAllPreviews,bindInteractions,names:["button","icon-button","badge","divider","navbar","navbar-mobile","work-card","project-card","footer","social-links","input","textarea","select","checkbox","radio","switch","toast","skeleton","tabs","accordion","dropdown","tooltip"]};
+window.AzkiComponents={load:loadComponent,loadAll,render,mountAllPreviews,bindInteractions,names:["button","icon-button","badge","divider","navbar","navbar-mobile","work-card","project-card","footer","footer-mobile","social-links","input","textarea","select","checkbox","radio","switch","toast","skeleton","tabs","accordion","dropdown","tooltip"]};
