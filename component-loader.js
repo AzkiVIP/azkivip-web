@@ -28,6 +28,19 @@ function mountAllPreviews(target,names=[...componentRegistry.keys()]){for(const 
 function bindInteractions(root){
  if(root.dataset.interactionsBound)return;root.dataset.interactionsBound="true";
  root.addEventListener("click",e=>{
+  const selectTrigger=e.target.closest(".form-select");
+  const selectOption=e.target.closest(".form-select__option");
+  if(selectOption){
+   const field=selectOption.closest(".form-select-field"),trigger=field.querySelector(".form-select"),value=field.querySelector(".form-select__value"),menu=field.querySelector(".form-select__menu");
+   field.querySelectorAll(".form-select__option").forEach(option=>option.setAttribute("aria-selected",String(option===selectOption)));
+   value.textContent=selectOption.childNodes[0].textContent.trim();value.dataset.placeholder="false";trigger.dataset.value=selectOption.dataset.value;trigger.setAttribute("aria-expanded","false");menu.hidden=true;trigger.focus();
+   field.dispatchEvent(new CustomEvent("change",{bubbles:true,detail:{value:selectOption.dataset.value,label:value.textContent}}));
+  }else if(selectTrigger){
+   const field=selectTrigger.closest(".form-select-field"),menu=field.querySelector(".form-select__menu"),open=selectTrigger.getAttribute("aria-expanded")==="true";
+   root.querySelectorAll(".form-select[aria-expanded='true']").forEach(other=>{other.setAttribute("aria-expanded","false");other.closest(".form-select-field").querySelector(".form-select__menu").hidden=true});
+   selectTrigger.setAttribute("aria-expanded",String(!open));menu.hidden=open;
+   if(!open)menu.querySelector('[aria-selected="true"]')?.focus();
+  }
   const a=e.target.closest("[data-action]");
   if(a)switch(a.dataset.action){
    case "navbar-toggle":{const n=a.closest(".site-navbar"),open=n.dataset.open==="true";n.dataset.open=String(!open);a.setAttribute("aria-expanded",String(!open));break}
@@ -37,6 +50,17 @@ function bindInteractions(root){
   }
   const close=e.target.closest(".toast__close");if(close)close.closest(".toast")?.remove();
   root.querySelectorAll(".dropdown__menu:not([hidden])").forEach(menu=>{const d=menu.closest(".dropdown");if(!d?.contains(e.target)){menu.hidden=true;d?.querySelector('[data-action="dropdown-toggle"]')?.setAttribute("aria-expanded","false")}});
+  root.querySelectorAll(".form-select[aria-expanded='true']").forEach(trigger=>{const field=trigger.closest(".form-select-field");if(!field.contains(e.target)){trigger.setAttribute("aria-expanded","false");field.querySelector(".form-select__menu").hidden=true}});
+ });
+ root.addEventListener("keydown",e=>{
+  const option=e.target.closest(".form-select__option"),trigger=e.target.closest(".form-select");
+  if(trigger&&["ArrowDown","Enter"," "].includes(e.key)){e.preventDefault();if(trigger.getAttribute("aria-expanded")!=="true"){trigger.click();return}trigger.closest(".form-select-field").querySelector(".form-select__option")?.focus()}
+  if(!option)return;
+  const field=option.closest(".form-select-field"),options=[...field.querySelectorAll(".form-select__option")],index=options.indexOf(option);
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();options[(index+(e.key==="ArrowDown"?1:-1)+options.length)%options.length].focus()}
+  else if(e.key==="Home"||e.key==="End"){e.preventDefault();options[e.key==="Home"?0:options.length-1].focus()}
+  else if(e.key==="Escape"){e.preventDefault();const button=field.querySelector(".form-select");button.setAttribute("aria-expanded","false");field.querySelector(".form-select__menu").hidden=true;button.focus()}
+  else if(e.key==="Enter"||e.key===" "){e.preventDefault();option.click()}
  });
 }
 window.AzkiComponents={load:loadComponent,loadAll,render,mountAllPreviews,bindInteractions,names:["button","icon-button","badge","divider","navbar","work-card","footer","input","textarea","select","checkbox","radio","switch","toast","skeleton","tabs","accordion","dropdown","tooltip"]};
