@@ -1,0 +1,11 @@
+<style>
+.badge{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:3px 9px;border:1px solid var(--border-strong);border-radius:6px;background:var(--surface);color:var(--muted-text);font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap}
+.badge::before{width:6px;height:6px;border-radius:50%;background:currentColor;content:""}
+.badge[data-tone="info"]{border-color:color-mix(in srgb,var(--primary) 38%,var(--border));color:var(--secondary)}
+.badge[data-tone="success"]{border-color:color-mix(in srgb,var(--success) 38%,var(--border));color:var(--success)}
+.badge[data-tone="warning"]{border-color:color-mix(in srgb,var(--warning) 38%,var(--border));color:var(--warning)}
+.badge[data-tone="error"]{border-color:color-mix(in srgb,var(--error) 38%,var(--border));color:var(--error)}
+.badge[data-tone="neutral"]::before{display:none}
+</style>
+<template data-component="badge"><span class="badge" data-tone="neutral" data-slot="label">Label</span></template>
+<template data-preview><section class="component-preview"><h2 class="component-preview__title">Badges</h2><div class="component-preview__content"><span class="badge" data-tone="neutral">Draft</span><span class="badge" data-tone="info">In progress</span><span class="badge" data-tone="success">Published</span><span class="badge" data-tone="warning">Pending</span><span class="badge" data-tone="error">Failed</span></div></section></template>
