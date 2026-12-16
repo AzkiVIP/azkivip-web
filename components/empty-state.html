@@ -1,0 +1,14 @@
+<style>
+.empty-state{display:grid;justify-items:center;gap:12px;width:100%;max-width:520px;margin-inline:auto;padding:36px 24px;text-align:center;border:1px dashed var(--border);border-radius:10px;background:var(--surface)}
+.empty-state__icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--border);border-radius:10px;background:var(--surface-raised);color:var(--muted-text)}
+.empty-state__icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.empty-state__title{margin:0;color:var(--text);font-size:15px;font-weight:650;letter-spacing:-.02em}
+.empty-state__description{max-width:360px;margin:0;color:var(--muted-text);font-size:12px;line-height:1.65}
+.empty-state__action{display:inline-flex;align-items:center;justify-content:center;min-height:36px;margin-top:4px;padding:0 14px;border:1px solid var(--border);border-radius:7px;background:var(--surface-raised);color:var(--text);font-size:12px;font-weight:600;text-decoration:none;transition:background 140ms,border-color 140ms}
+.empty-state__action:hover{background:var(--surface-hover);border-color:var(--border-strong)}
+.empty-state__action:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.empty-state__action[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.empty-state__action{transition:none}}
+</style>
+<template data-component="empty-state"><section class="empty-state"><span class="empty-state__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4M8.5 11h5"/></svg></span><h3 class="empty-state__title" data-slot="title">Nothing here yet</h3><p class="empty-state__description" data-slot="description">There is no content to show right now. Try again later.</p><a class="empty-state__action" data-slot="action" href="#" hidden>Go back</a></section></template>
+<template data-preview><section class="component-preview"><h2 class="component-preview__title">Empty State</h2><div class="component-preview__content component-preview__content--stack"><section class="empty-state"><span class="empty-state__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4M8.5 11h5"/></svg></span><h3 class="empty-state__title">No projects found</h3><p class="empty-state__description">There are no projects to display here yet. Check back soon for new work.</p><a class="empty-state__action" href="#projects">Explore projects</a></section></div></section></template>
