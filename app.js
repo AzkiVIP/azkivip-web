@@ -4,7 +4,6 @@ async function init(){
  const failures=[];
  for(const name of window.AzkiComponents.names){try{await window.AzkiComponents.load(name)}catch(error){failures.push(error.message)}}
  window.AzkiComponents.mountAllPreviews(root);
- root.append(window.AzkiComponents.render("carousel"));
  root.querySelectorAll('.site-footer [data-slot="social-links"],.site-footer-mobile [data-slot="social-links"]').forEach(slot=>slot.append(window.AzkiComponents.render("social-links")));
  window.AzkiComponents.bindInteractions(root);
  if(failures.length){const p=document.createElement("p");p.setAttribute("role","alert");p.style.color="var(--error)";p.textContent="Could not load: "+failures.join("; ");root.prepend(p)}
