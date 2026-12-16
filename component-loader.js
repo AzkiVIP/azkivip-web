@@ -21,7 +21,7 @@ function render(name,options={}){
  if(options.type){const el=root.matches("input,button")?root:root.querySelector("input,button");if(el)el.type=options.type}
  if(options.value!==undefined){const el=root.matches("input,textarea,select")?root:root.querySelector("input,textarea,select");if(el)el.value=options.value}
  if(options.disabled!==undefined){const el=root.matches("button,input,textarea,select")?root:root.querySelector("button,input,textarea,select");if(el)el.disabled=!!options.disabled}
- if(options.imageUrl){const media=root.querySelector('[data-slot="media"]');if(media){const img=document.createElement("img");img.src=options.imageUrl;img.alt=options.imageAlt||"";img.style.cssText=root.classList.contains("project-card")?"width:75%;height:100%;object-fit:contain;object-position:center":"width:100%;height:100%;object-fit:cover";media.replaceChildren(img)}}
+ if(options.imageUrl){const media=root.querySelector('[data-slot="media"]');if(media){const img=document.createElement("img");img.src=options.imageUrl;img.alt=options.imageAlt||"";img.style.cssText=root.classList.contains("project-card")?"width:65%;height:100%;object-fit:contain;object-position:center":"width:100%;height:100%;object-fit:cover";media.replaceChildren(img)}}
  if(options.className)root.classList.add(options.className);return fragment;
 }
 function mountAllPreviews(target,names=[...componentRegistry.keys()]){for(const name of names){const entry=componentRegistry.get(name);if(entry)target.append(entry.preview.content.cloneNode(true))}}
