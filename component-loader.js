@@ -35,47 +35,62 @@ function bindInteractions(root){
   const out=surface.animate([{transform:"translateX(0)"},{transform:`translateX(${offset}px)`}],{duration:120,easing:"ease-in",fill:"forwards"});
   out.onfinish=()=>{update();surface.animate([{transform:`translateX(${-offset}px)`},{transform:"translateX(0)"}],{duration:190,easing:"cubic-bezier(.2,.7,.2,1)"})};
  };
- root.querySelectorAll(".carousel--preview").forEach(preview=>{
+ root.querySelectorAll(".carousel--preview, .carousel:not(.carousel--preview)").forEach(carousel=>{
+  const viewport=carousel.querySelector(".carousel__viewport");
+  const track=carousel.querySelector(".carousel__track");
+  const slides=track?[...track.querySelectorAll(".carousel__slide")]:[];
+  const prev=carousel.querySelector('[data-action="carousel-prev"]');
+  const next=carousel.querySelector('[data-action="carousel-next"]');
+  if(!viewport||!track||slides.length===0)return;
   let index=0;
-  const titles=["The Forgotten Temple","Beyond the Horizon","Ancient Ruins"];
-  const card=preview.querySelector(".carousel__card");
-  const title=preview.querySelector(".carousel__title");
-  const prev=preview.querySelector('[data-action="carousel-prev"]');
-  const next=preview.querySelector('[data-action="carousel-next"]');
-  const update=()=>{if(prev)prev.disabled=index===0;if(next)next.disabled=index===titles.length-1};
+  let drag=null;
+  const update=()=>{
+   track.style.transform=`translate3d(${-index*100}%,0,0)`;
+   if(prev)prev.disabled=index===0;
+   if(next)next.disabled=index===slides.length-1;
+   slides.forEach((slide,i)=>slide.setAttribute("aria-hidden",String(i!==index)));
+  };
   const move=delta=>{
-   const target=index+delta;
-   if(target<0||target>=titles.length)return;
-   slideMotion(card,delta>0?-1:1,()=>{index=target;title.textContent=titles[index];update()});
+   const target=Math.max(0,Math.min(slides.length-1,index+delta));
+   if(target===index)return;
+   index=target;
+   update();
   };
   prev?.addEventListener("click",()=>move(-1));
   next?.addEventListener("click",()=>move(1));
-  let pointerStart=null;
-  card?.addEventListener("pointerdown",event=>{
+  viewport.addEventListener("pointerdown",event=>{
    if(event.pointerType!=="mouse"||event.button!==0)return;
-   event.preventDefault();
-   pointerStart={x:event.clientX,y:event.clientY};
-   card.classList.add("is-dragging");
-   card.setPointerCapture(event.pointerId);
+   drag={x:event.clientX,y:event.clientY,dx:0};
+   viewport.setPointerCapture(event.pointerId);
+   carousel.classList.add("is-dragging");
   });
-  card?.addEventListener("pointermove",event=>{
-   if(!pointerStart)return;
-   const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;
-   if(Math.abs(dx)>Math.abs(dy))card.style.transform=`translateX(${Math.max(-90,Math.min(90,dx))}px)`;
+  viewport.addEventListener("pointermove",event=>{
+   if(!drag)return;
+   drag.dx=event.clientX-drag.x;
+   const dy=event.clientY-drag.y;
+   if(Math.abs(drag.dx)>Math.abs(dy)){
+    const width=viewport.clientWidth||1;
+    const offset=(-index*100)+(drag.dx/width*100);
+    track.style.transition="none";
+    track.style.transform=`translate3d(${offset}%,0,0)`;
+   }
   });
   const finishDrag=event=>{
-   if(!pointerStart)return;
-   const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;
-   pointerStart=null;
-   card.classList.remove("is-dragging");
-   card.style.transform="";
-   if(Math.abs(dx)>=55&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);
+   if(!drag)return;
+   const dx=event.clientX-drag.x;
+   const dy=event.clientY-drag.y;
+   drag=null;
+   carousel.classList.remove("is-dragging");
+   track.style.transition="";
+   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);
+   else update();
   };
-  card?.addEventListener("pointerup",finishDrag);
-  card?.addEventListener("pointercancel",()=>{
-   pointerStart=null;
-   card.classList.remove("is-dragging");
-   card.style.transform="";
+  viewport.addEventListener("pointerup",finishDrag);
+  viewport.addEventListener("pointercancel",()=>{
+   drag=null;
+   carousel.classList.remove("is-dragging");
+   track.style.transition="";
+   update();
   });
   update();
  });
