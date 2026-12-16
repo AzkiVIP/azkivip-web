@@ -1,7 +1,7 @@
 const componentRegistry=new Map();
 async function loadComponent(name){
  if(componentRegistry.has(name))return;
- const response=await fetch(`./components/${name}.html?v=20261216-1415`,{cache:"no-store"});
+ const response=await fetch(`./components/${name}.html?v=20261216-1530`,{cache:"no-store"});
  if(!response.ok)throw new Error(`Unable to load component: ${name} (${response.status})`);
  const parsed=new DOMParser().parseFromString(await response.text(),"text/html");
  const style=parsed.querySelector("style"),template=parsed.querySelector(`template[data-component="${name}"]`),preview=parsed.querySelector("template[data-preview]");
@@ -16,7 +16,7 @@ function render(name,options={}){
  if(options.variant&&root.dataset.variant!==undefined)root.dataset.variant=options.variant;
  for(const [key,value] of Object.entries(options.slots||{})){const slot=root.matches(`[data-slot="${key}"]`)?root:root.querySelector(`[data-slot="${key}"]`);if(slot&&value!=null)slot.textContent=String(value)}
  if(options.label!==undefined){const el=root.querySelector('[data-slot="label"]');if(el)el.textContent=String(options.label)}
- if(options.href&&root instanceof HTMLAnchorElement)root.href=options.href;
+ if(options.href){const link=root instanceof HTMLAnchorElement?root:root.querySelector("a");if(link)link.href=options.href;}
  if(options.placeholder){const el=root.matches("input,textarea")?root:root.querySelector("input,textarea");if(el)el.placeholder=options.placeholder}
  if(options.type){const el=root.matches("input,button")?root:root.querySelector("input,button");if(el)el.type=options.type}
  if(options.value!==undefined){const el=root.matches("input,textarea,select")?root:root.querySelector("input,textarea,select");if(el)el.value=options.value}
@@ -122,6 +122,7 @@ function bindInteractions(root){
   root.querySelectorAll(".site-navbar-mobile[data-open=\"true\"]").forEach(nav=>{if(!nav.contains(e.target)){nav.dataset.open="false";const toggle=nav.querySelector("[data-action=\"navbar-toggle\"]");toggle?.setAttribute("aria-expanded","false");toggle?.setAttribute("aria-label","Open navigation");nav.querySelector(".site-navbar-mobile__menu").hidden=true}});
   const a=e.target.closest("[data-action]");
   if(a)switch(a.dataset.action){
+   case "pagination-page":case "pagination-prev":case "pagination-next":{const pagination=a.closest(".pagination");if(!pagination)break;const total=Number(pagination.dataset.totalPages)||pagination.querySelectorAll('[data-action="pagination-page"]').length;const current=Number(pagination.dataset.currentPage)||1;let page=a.dataset.action==="pagination-prev"?current-1:a.dataset.action==="pagination-next"?current+1:Number(a.dataset.page);page=Math.max(1,Math.min(total,page));if(page===current)break;pagination.dataset.currentPage=String(page);pagination.querySelectorAll('[data-action="pagination-page"]').forEach(button=>{const selected=Number(button.dataset.page)===page;if(selected)button.setAttribute("aria-current","page");else button.removeAttribute("aria-current")});const previous=pagination.querySelector('[data-action="pagination-prev"]'),next=pagination.querySelector('[data-action="pagination-next"]');if(previous)previous.disabled=page===1;if(next)next.disabled=page===total;const status=pagination.closest(".component-preview")?.querySelector("[data-pagination-status]");if(status)status.textContent=`Page ${page} of ${total}`;pagination.dispatchEvent(new CustomEvent("paginationchange",{bubbles:true,detail:{page,totalPages:total}}));break}
    case "navbar-toggle":{const n=a.closest(".site-navbar, .site-navbar-mobile"),open=n.dataset.open==="true";n.dataset.open=String(!open);a.setAttribute("aria-expanded",String(!open));if(n.classList.contains("site-navbar-mobile")){n.querySelector(".site-navbar-mobile__menu").hidden=open;a.setAttribute("aria-label",open?"Open navigation":"Close navigation")}break}
    case "tab":{const list=a.closest('[role="tablist"]');list.querySelectorAll('[role="tab"]').forEach(t=>t.setAttribute("aria-selected",String(t===a)));const panel=list.nextElementSibling;if(panel?.matches('[role="tabpanel"],.tabs__panel'))panel.textContent=a.textContent.trim()+" content is selected.";break}
    case "accordion":{const open=a.getAttribute("aria-expanded")==="true";a.setAttribute("aria-expanded",String(!open));if(a.nextElementSibling)a.nextElementSibling.hidden=open;break}
@@ -150,4 +151,4 @@ function bindInteractions(root){
   else if(e.key==="Enter"||e.key===" "){e.preventDefault();option.click()}
  });
 }
-window.AzkiComponents={load:loadComponent,loadAll,render,mountAllPreviews,bindInteractions,names:["button","icon-button","badge","divider","navbar","navbar-mobile","work-card","project-card","carousel","footer","footer-mobile","social-links","input","textarea","select","checkbox","radio","switch","toast","skeleton","tabs","accordion","dropdown","tooltip","code-block"]};
+window.AzkiComponents={load:loadComponent,loadAll,render,mountAllPreviews,bindInteractions,names:["button","icon-button","badge","divider","navbar","navbar-mobile","work-card","project-card","carousel","footer","footer-mobile","social-links","input","textarea","select","checkbox","radio","switch","toast","skeleton","tabs","accordion","dropdown","tooltip","code-block","pagination","empty-state"]};
