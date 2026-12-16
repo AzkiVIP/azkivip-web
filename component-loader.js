@@ -32,8 +32,8 @@ function bindInteractions(root){
  const slideMotion=(surface,direction,update)=>{
   if(!surface){update();return}
   const offset=direction<0?-48:48;
-  const out=surface.animate([{transform:"translateX(0)",opacity:1},{transform:`translateX(${offset}px)`,opacity:.35}],{duration:120,easing:"ease-in",fill:"forwards"});
-  out.onfinish=()=>{update();surface.animate([{transform:`translateX(${-offset}px)`,opacity:.35},{transform:"translateX(0)",opacity:1}],{duration:190,easing:"cubic-bezier(.2,.7,.2,1)"})};
+  const out=surface.animate([{transform:"translateX(0)"},{transform:`translateX(${offset}px)`}],{duration:120,easing:"ease-in",fill:"forwards"});
+  out.onfinish=()=>{update();surface.animate([{transform:`translateX(${-offset}px)`},{transform:"translateX(0)"}],{duration:190,easing:"cubic-bezier(.2,.7,.2,1)"})};
  };
  root.querySelectorAll(".carousel--preview").forEach(preview=>{
   let index=0;
@@ -53,16 +53,30 @@ function bindInteractions(root){
   let pointerStart=null;
   card?.addEventListener("pointerdown",event=>{
    if(event.pointerType!=="mouse"||event.button!==0)return;
+   event.preventDefault();
    pointerStart={x:event.clientX,y:event.clientY};
+   card.classList.add("is-dragging");
    card.setPointerCapture(event.pointerId);
   });
-  card?.addEventListener("pointerup",event=>{
+  card?.addEventListener("pointermove",event=>{
+   if(!pointerStart)return;
+   const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;
+   if(Math.abs(dx)>Math.abs(dy))card.style.transform=`translateX(${Math.max(-90,Math.min(90,dx))}px)`;
+  });
+  const finishDrag=event=>{
    if(!pointerStart)return;
    const dx=event.clientX-pointerStart.x,dy=event.clientY-pointerStart.y;
    pointerStart=null;
+   card.classList.remove("is-dragging");
+   card.style.transform="";
    if(Math.abs(dx)>=55&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);
+  };
+  card?.addEventListener("pointerup",finishDrag);
+  card?.addEventListener("pointercancel",()=>{
+   pointerStart=null;
+   card.classList.remove("is-dragging");
+   card.style.transform="";
   });
-  card?.addEventListener("pointercancel",()=>{pointerStart=null});
   update();
  });
  root.addEventListener("click",e=>{
