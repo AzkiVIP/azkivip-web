@@ -32,28 +32,23 @@ function bindInteractions(root){
  const gallery=root.querySelector(".carousel:not(.carousel--preview)");let galleryItems=[];let galleryIndex=0;let galleryTrigger=null;
  const slideMotion=(surface,direction,update)=>{
   if(!surface){update();return}
-  const offset=direction<0?-52:52;
-  const out=surface.animate([{transform:"translateX(0)",opacity:1},{transform:`translateX(${offset}px)`,opacity:.45}],{duration:125,easing:"ease-in",fill:"forwards"});
-  out.onfinish=()=>{update();surface.animate([{transform:`translateX(${-offset}px)`,opacity:.45},{transform:"translateX(0)",opacity:1}],{duration:210,easing:"cubic-bezier(.2,.7,.2,1)"})};
- };
- const setupSwipe=(surface,enabled,onSwipe)=>{
-  if(!surface)return;
-  let start=null;
-  surface.addEventListener("pointerdown",e=>{if(!enabled()||(e.pointerType==="mouse"&&e.button!==0))return;start={x:e.clientX,y:e.clientY,id:e.pointerId};surface.style.transition="none";});
-  window.addEventListener("pointermove",e=>{if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;if(Math.abs(dx)>Math.abs(dy)*1.1){surface.style.transform=`translateX(${dx}px)`;surface.style.opacity=String(Math.max(.55,1-Math.abs(dx)/500));}});
-  window.addEventListener("pointerup",e=>{if(!start||e.pointerId!==start.id)return;const dx=e.clientX-start.x,dy=e.clientY-start.y;start=null;surface.style.transition="transform 180ms ease, opacity 180ms ease";surface.style.transform="translateX(0)";surface.style.opacity="1";if(Math.abs(dx)>=44&&Math.abs(dx)>Math.abs(dy)*1.2)onSwipe(dx<0?-1:1);});
-  surface.addEventListener("pointercancel",()=>{start=null;surface.style.transition="transform 180ms ease, opacity 180ms ease";surface.style.transform="translateX(0)";surface.style.opacity="1";});
+  const offset=direction<0?-48:48;
+  const out=surface.animate([{transform:"translateX(0)",opacity:1},{transform:`translateX(${offset}px)`,opacity:.35}],{duration:120,easing:"ease-in",fill:"forwards"});
+  out.onfinish=()=>{update();surface.animate([{transform:`translateX(${-offset}px)`,opacity:.35},{transform:"translateX(0)",opacity:1}],{duration:190,easing:"cubic-bezier(.2,.7,.2,1)"})};
  };
  const previewTitles=["The Forgotten Temple","Beyond the Horizon","Ancient Ruins"];
  root.querySelectorAll(".carousel--preview").forEach(preview=>{
-  let index=0;const card=preview.querySelector(".carousel__card"),title=preview.querySelector(".carousel__title");
-  const update=direction=>{const next=index+(direction<0?1:-1);if(next<0||next>=previewTitles.length)return;slideMotion(card,direction,()=>{index=next;title.textContent=previewTitles[index]})};
-  preview.querySelector('[data-action="carousel-preview-prev"]')?.addEventListener("click",()=>update(1));
-  preview.querySelector('[data-action="carousel-preview-next"]')?.addEventListener("click",()=>update(-1));
-  setupSwipe(card,()=>true,direction=>update(direction));
+  let index=0;
+  const card=preview.querySelector(".carousel__card");
+  const title=preview.querySelector(".carousel__title");
+  const move=delta=>{
+   const next=index+delta;
+   if(next<0||next>=previewTitles.length)return;
+   slideMotion(card,delta>0?-1:1,()=>{index=next;title.textContent=previewTitles[index]});
+  };
+  preview.querySelector('[data-action="carousel-preview-prev"]')?.addEventListener("click",()=>move(-1));
+  preview.querySelector('[data-action="carousel-preview-next"]')?.addEventListener("click",()=>move(1));
  });
- const closeGallery=()=>{if(!gallery)return;gallery.hidden=true;document.body.style.overflow="";galleryTrigger?.focus()};
- if(gallery){const card=gallery.querySelector(".carousel__card");setupSwipe(card,()=>!gallery.hidden,direction=>{const next=galleryIndex+(direction<0?1:-1);if(next<0||next>=galleryItems.length)return;slideMotion(card,direction,()=>{galleryIndex=next;renderGalleryItem()})});}
  const renderGalleryItem=()=>{if(!gallery||!galleryItems.length)return;const item=galleryItems[galleryIndex],source=item.querySelector(".works-card__media"),media=gallery.querySelector(".carousel__media"),title=gallery.querySelector(".carousel__title");if(source)media.replaceChildren(...Array.from(source.childNodes,node=>node.cloneNode(true)));title.textContent=item.querySelector(".works-card__title")?.textContent||"Work";const prev=gallery.querySelector('[data-action="carousel-prev"]'),next=gallery.querySelector('[data-action="carousel-next"]');if(prev)prev.disabled=galleryIndex===0;if(next)next.disabled=galleryIndex===galleryItems.length-1};
  const openGallery=(item)=>{if(!gallery)return;galleryItems=Array.from(root.querySelectorAll(".works-card"));galleryIndex=galleryItems.indexOf(item);if(galleryIndex<0)return;galleryTrigger=item;renderGalleryItem();gallery.hidden=false;document.body.style.overflow="hidden";gallery.querySelector('[data-action="carousel-close"]')?.focus()};
  root.addEventListener("click",e=>{
