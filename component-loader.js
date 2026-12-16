@@ -47,7 +47,7 @@ function bindInteractions(root){
  const previewTitles=["The Forgotten Temple","Beyond the Horizon","Ancient Ruins"];
  root.querySelectorAll(".carousel--preview").forEach(preview=>{
   let index=0;const card=preview.querySelector(".carousel__card"),title=preview.querySelector(".carousel__title");
-  const update=direction=>{const next=index+direction;if(next<0||next>=previewTitles.length)return;slideMotion(card,direction,()=>{index=next;title.textContent=previewTitles[index]})};
+  const update=direction=>{const next=index+(direction<0?1:-1);if(next<0||next>=previewTitles.length)return;slideMotion(card,direction,()=>{index=next;title.textContent=previewTitles[index]})};
   preview.querySelector('[data-action="carousel-preview-prev"]')?.addEventListener("click",()=>update(1));
   preview.querySelector('[data-action="carousel-preview-next"]')?.addEventListener("click",()=>update(-1));
   setupSwipe(card,()=>true,direction=>update(direction));
