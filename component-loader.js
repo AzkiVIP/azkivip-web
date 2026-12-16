@@ -1,7 +1,7 @@
 const componentRegistry=new Map();
 async function loadComponent(name){
  if(componentRegistry.has(name))return;
- const response=await fetch(`./components/${name}.html?v=20261216-1020`,{cache:"no-store"});
+ const response=await fetch(`./components/${name}.html?v=20261216-1415`,{cache:"no-store"});
  if(!response.ok)throw new Error(`Unable to load component: ${name} (${response.status})`);
  const parsed=new DOMParser().parseFromString(await response.text(),"text/html");
  const style=parsed.querySelector("style"),template=parsed.querySelector(`template[data-component="${name}"]`),preview=parsed.querySelector("template[data-preview]");
