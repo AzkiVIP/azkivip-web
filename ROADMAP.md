@@ -75,6 +75,17 @@ Dokumen ini adalah satu-satunya sumber urutan teknis, status tahap, daftar kompo
 - Empty, loading, dan error state ditambahkan bila memang relevan.
 - Komponen tidak memperkenalkan fitur di luar kebutuhan yang disetujui.
 
+### Shared listing utilities
+
+**Components**
+- Pagination — previous/numbered/next controls with an emitted page-change event; data fetching remains the responsibility of the consuming page.
+- EmptyState — reusable empty/no-results presentation with optional action link.
+
+**Acceptance**
+- Pagination exposes the selected page accessibly and emits a bubbling `paginationchange` event.
+- EmptyState supports title, description, and an optional action link.
+- Neither component assumes a specific data source or route.
+
 ## Stage 4 — Commerce components
 
 **Components**
