@@ -69,10 +69,18 @@ function bindInteractions(root){
    drag.dx=event.clientX-drag.x;
    const dy=event.clientY-drag.y;
    if(Math.abs(drag.dx)>Math.abs(dy)){
+    event.preventDefault();
     const width=viewport.clientWidth||1;
-    const offset=(-index*100)+(drag.dx/width*100);
+    const min=-(slides.length-1)*width;
+    let offset=(-index*width)+drag.dx;
+    const resistance=distance=>{
+     const limit=width*.18;
+     return Math.sign(distance)*limit*(1-(1/(1+Math.abs(distance)/limit)));
+    };
+    if(offset>0)offset=resistance(offset);
+    else if(offset<min)offset=min+resistance(offset-min);
     track.style.transition="none";
-    track.style.transform=`translate3d(${offset}%,0,0)`;
+    track.style.transform=`translate3d(${offset}px,0,0)`;
    }
   });
   const finishDrag=event=>{
@@ -82,8 +90,11 @@ function bindInteractions(root){
    drag=null;
    carousel.classList.remove("is-dragging");
    track.style.transition="";
-   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))move(dx<0?1:-1);
-   else update();
+   if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){
+    if(dx<0&&index<slides.length-1)move(1);
+    else if(dx>0&&index>0)move(-1);
+    else update();
+   }else update();
   };
   viewport.addEventListener("pointerup",finishDrag);
   viewport.addEventListener("pointercancel",()=>{
