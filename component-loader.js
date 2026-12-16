@@ -27,9 +27,11 @@ function render(name,options={}){
 function mountAllPreviews(target,names=[...componentRegistry.keys()]){for(const name of names){const entry=componentRegistry.get(name);if(entry)target.append(entry.preview.content.cloneNode(true))}}
 function syncCarouselControls(carousel){const track=carousel.querySelector(".carousel__content");if(!track)return;const max=track.scrollWidth-track.clientWidth;const prev=carousel.querySelector('[data-action="carousel-prev"]'),next=carousel.querySelector('[data-action="carousel-next"]');if(prev)prev.disabled=track.scrollLeft<=2;if(next)next.disabled=track.scrollLeft>=max-2}
 function bindInteractions(root){
+ const copyResetTimers=new WeakMap();
  if(root.dataset.interactionsBound)return;root.dataset.interactionsBound="true";
  const gallery=root.querySelector(".carousel");let galleryItems=[];let galleryIndex=0;let galleryTrigger=null;
  const closeGallery=()=>{if(!gallery)return;gallery.hidden=true;document.body.style.overflow="";galleryTrigger?.focus()};
+ if(gallery){const card=gallery.querySelector(".carousel__card");let dragStart=null;card?.addEventListener("pointerdown",e=>{if(e.pointerType==="mouse"&&e.button!==0)return;dragStart={x:e.clientX,y:e.clientY};});card?.addEventListener("pointerup",e=>{if(!dragStart||gallery.hidden){dragStart=null;return}const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;dragStart=null;if(Math.abs(dx)<48||Math.abs(dx)<Math.abs(dy)*1.25)return;if(dx<0&&galleryIndex<galleryItems.length-1){galleryIndex++;renderGalleryItem()}else if(dx>0&&galleryIndex>0){galleryIndex--;renderGalleryItem()}});card?.addEventListener("pointercancel",()=>{dragStart=null});}
  const renderGalleryItem=()=>{if(!gallery||!galleryItems.length)return;const item=galleryItems[galleryIndex],source=item.querySelector(".works-card__media"),media=gallery.querySelector(".carousel__media"),title=gallery.querySelector(".carousel__title");if(source)media.replaceChildren(...Array.from(source.childNodes,node=>node.cloneNode(true)));title.textContent=item.querySelector(".works-card__title")?.textContent||"Work";const prev=gallery.querySelector('[data-action="carousel-prev"]'),next=gallery.querySelector('[data-action="carousel-next"]');if(prev)prev.disabled=galleryIndex===0;if(next)next.disabled=galleryIndex===galleryItems.length-1};
  const openGallery=(item)=>{if(!gallery)return;galleryItems=Array.from(root.querySelectorAll(".works-card"));galleryIndex=galleryItems.indexOf(item);if(galleryIndex<0)return;galleryTrigger=item;renderGalleryItem();gallery.hidden=false;document.body.style.overflow="hidden";gallery.querySelector('[data-action="carousel-close"]')?.focus()};
  root.addEventListener("click",e=>{
@@ -63,7 +65,7 @@ function bindInteractions(root){
   if(copyButton){
    const code=copyButton.closest(".code-block")?.querySelector("code");
    if(code&&navigator.clipboard?.writeText){
-    navigator.clipboard.writeText(code.textContent).then(()=>{copyButton.dataset.copied="true";copyButton.setAttribute("aria-label","Copied");copyButton.title="Copied";copyButton.querySelector("span").textContent="Copied"}).catch(()=>{copyButton.setAttribute("aria-label","Copy failed");copyButton.title="Copy failed"});
+    navigator.clipboard.writeText(code.textContent).then(()=>{copyButton.dataset.copied="true";copyButton.setAttribute("aria-label","Copied");copyButton.title="Copied";copyButton.querySelector("span").textContent="Copied";const previous=copyResetTimers.get(copyButton);if(previous)clearTimeout(previous);const timer=setTimeout(()=>{delete copyButton.dataset.copied;copyButton.setAttribute("aria-label","Copy code");copyButton.title="Copy code";copyButton.querySelector("span").textContent="Copy";copyResetTimers.delete(copyButton)},1400);copyResetTimers.set(copyButton,timer)}).catch(()=>{copyButton.setAttribute("aria-label","Copy failed");copyButton.title="Copy failed"});
    }else{copyButton.setAttribute("aria-label","Clipboard unavailable");copyButton.title="Clipboard unavailable"}
   }
   const close=e.target.closest(".toast__close");if(close)close.closest(".toast")?.remove();
