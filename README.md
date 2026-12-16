@@ -69,8 +69,14 @@ Clipboard copying requires the browser Clipboard API, normally available on HTTP
 - **Cards and media:** Works Card (`work-card.html`), Project Card (`project-card.html`), Carousel (`carousel.html`).
 - **Brand and footer:** Footer, Footer Mobile, Social Links.
 - **Forms:** Input, Textarea, Select, Checkbox, Radio, Switch.
-- **Feedback and utility:** Toast, Skeleton, Tabs, Accordion, Dropdown, Tooltip, Code Block.
+- **Feedback and utility:** Toast, Skeleton, Tabs, Accordion, Dropdown, Tooltip, Code Block, Empty State, Pagination.
 
 Works cards are image-led with the title at the bottom-left. Gallery entries should reuse the Works card design; there is no separate Gallery component. Project cards carry publish/update time, tags, description, thumbnail, and either paid pricing or a Free state. Desktop and mobile navigation/footer are separate components rather than viewport-switched versions.
 
 The logo placeholders in navigation and footer are intentionally empty, square (1:1), and have no border radius. The AzkiVIP wordmark appears beside the navigation logo placeholder. Replace the logo placeholder with the approved SVG when ready.
+
+
+## New components
+
+- **Pagination** — accessible previous/numbered/next controls. Page changes update the selected page and emit a bubbling `paginationchange` event with `{ page, totalPages }`. The consuming page remains responsible for loading/rendering the corresponding data and configuring the page buttons/count.
+- **Empty State** — reusable no-content/no-results presentation with title, description, and optional action link. Use the `title`, `description`, and `action` text slots; set the action link's `href` when mounting it. The shared renderer applies `options.href` to the first link inside a component.
