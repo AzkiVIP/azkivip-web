@@ -172,3 +172,5 @@
 .focus-item__graphic--voxel{display:grid;grid-template-columns:repeat(3,34px);grid-template-rows:repeat(3,34px);gap:4px;transform:rotate(-12deg)}
 .focus-item__graphic--voxel span{border:1px solid rgb(255 255 255 / .42);background:linear-gradient(145deg,#E4F2FF,#79B8FF 55%,#2768B4);box-shadow:inset -6px -6px 0 rgb(20 65 118 / .2)}
 .focus-item__graphic--voxel span:nth-child(2),.focus-item__graphic--voxel span:nth-child(4),.focus-item__graphic--voxel span:nth-child(6),.focus-item__graphic--voxel span:nth-child(8){opacity:.55}
+
+.focus-item__art img[hidden],.focus-item__graphic[hidden]{display:none}
