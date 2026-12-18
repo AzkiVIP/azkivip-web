@@ -12,7 +12,14 @@ async function loadComponent(name){
 async function loadAll(names){for(const name of names)await loadComponent(name)}
 function render(name,options={}){
  const entry=componentRegistry.get(name);if(!entry)throw new Error(`Component not loaded: ${name}`);
- const fragment=entry.template.content.cloneNode(true),root=fragment.firstElementChild;if(!root)return fragment;
+ const fragment=entry.template.content.cloneNode(true);let root=fragment.firstElementChild;if(!root)return fragment;
+ if(options.href&&root.tagName==="BUTTON"){
+  const link=document.createElement("a");
+  for(const attribute of [...root.attributes])link.setAttribute(attribute.name,attribute.value);
+  link.innerHTML=root.innerHTML;
+  root.replaceWith(link);
+  root=link;
+ }
  if(options.variant&&root.dataset.variant!==undefined)root.dataset.variant=options.variant;
  for(const [key,value] of Object.entries(options.slots||{})){const slot=root.matches(`[data-slot="${key}"]`)?root:root.querySelector(`[data-slot="${key}"]`);if(slot&&value!=null)slot.textContent=String(value)}
  if(options.label!==undefined){const el=root.querySelector('[data-slot="label"]');if(el)el.textContent=String(options.label)}

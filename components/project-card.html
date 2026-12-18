@@ -17,6 +17,16 @@
 .project-card__free{display:none;color:var(--success);font-size:16px;font-weight:700}
 .project-card[data-variant="free"] .project-card__price,.project-card[data-variant="free"] .project-card__old-price{display:none}
 .project-card[data-variant="free"] .project-card__free{display:inline}
+/* Portfolio presentation stays part of the reusable component itself. */
+.project-card[data-variant="portfolio"] .project-card__thumbnail,
+.project-card[data-variant="portfolio"] .project-card__pricing{display:none}
+.project-card[data-variant="portfolio"] .project-card__body{padding:22px 22px 20px}
+.project-card[data-variant="portfolio"] .project-card__top{justify-content:flex-start;margin-bottom:15px}
+.project-card[data-variant="portfolio"] .project-card__title{font-size:21px}
+.project-card[data-variant="portfolio"] .project-card__description{margin-top:10px;font-size:13px;line-height:1.7}
+.project-card[data-variant="portfolio"] .project-card__tags{margin-top:18px}
+.project-card[data-variant="portfolio"]::after{display:block;margin:0 22px 20px;padding-top:13px;border-top:1px solid var(--border);color:var(--secondary);font-size:12px;font-weight:600;content:"View project ↗"}
+.project-card[data-variant="portfolio"]:hover{border-color:var(--border-hover)}
 @media(prefers-reduced-motion:reduce){.project-card{transition:none}}
 </style>
 <template data-component="project-card"><a class="project-card" data-variant="paid" href="#"><div class="project-card__thumbnail" data-slot="media" role="img" aria-label="Project thumbnail placeholder">Project thumbnail</div><div class="project-card__body"><div class="project-card__top"><span class="project-card__time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-slot="date">Updated 2 days ago</span></span></div><h3 class="project-card__title" data-slot="title">Project title</h3><p class="project-card__description" data-slot="description">A short description of this project or digital product.</p><div class="project-card__tags"><span class="project-card__tag" data-slot="tag-1">Blender</span><span class="project-card__tag" data-slot="tag-2">Resource</span></div><div class="project-card__pricing"><span class="project-card__old-price" data-slot="old-price">$12.00</span><span class="project-card__price" data-slot="price">$8.00</span><span class="project-card__free">Free</span></div></div></a></template>

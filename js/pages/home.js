@@ -3,6 +3,7 @@
   if (!root) return;
 
   const componentNames = [
+    "button",
     "navbar",
     "navbar-mobile",
     "footer",
@@ -16,8 +17,17 @@
   })[char]);
 
   const actionLink = (action, variant = "primary") => {
-    if (!action?.href || !action?.label) return "";
-    return `<a class="button" data-variant="${variant}" href="${escapeHTML(action.href)}">${escapeHTML(action.label)}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M9 4l6 6-6 6"/></svg></a>`;
+    if (!action?.href || !action?.label) return null;
+    return window.AzkiComponents.render("button", {
+      href: action.href,
+      variant,
+      slots: { label: action.label }
+    });
+  };
+
+  const mountActionLinks = (host, ...actions) => {
+    host.replaceChildren();
+    actions.forEach(action => { if (action) host.append(action); });
   };
 
   function renderFocus(data) {
@@ -73,8 +83,6 @@
       card.setAttribute("aria-label", `Open ${project.title} project on GitHub`);
       card.target = "_blank";
       card.rel = "noopener noreferrer";
-      card.querySelector(".project-card__pricing")?.remove();
-      card.querySelector(".project-card__thumbnail")?.remove();
       host.append(fragment);
     });
   }
@@ -102,7 +110,6 @@
       });
       const card = fragment.firstElementChild;
       if (!card) return;
-      card.dataset.size = index === 0 ? "feature" : "standard";
       if (work.href?.startsWith("http")) {
         card.target = "_blank";
         card.rel = "noopener noreferrer";
@@ -139,9 +146,11 @@
       heroImage.src = data.hero.image;
       heroImage.alt = data.hero.imageAlt || "";
       root.querySelector("[data-hero-background]").style.backgroundImage = `url("${data.hero.background}")`;
-      root.querySelector("[data-hero-actions]").innerHTML =
-        actionLink(data.hero.primaryAction, "primary") +
-        actionLink(data.hero.secondaryAction, "secondary");
+      mountActionLinks(
+        root.querySelector("[data-hero-actions]"),
+        actionLink(data.hero.primaryAction, "primary"),
+        actionLink(data.hero.secondaryAction, "secondary")
+      );
 
       root.querySelector("[data-focus-title]").textContent = data.focus.title;
       root.querySelector("[data-focus-description]").textContent = data.focus.description;
@@ -158,9 +167,11 @@
 
       root.querySelector("[data-cta-title]").textContent = data.cta.title;
       root.querySelector("[data-cta-description]").textContent = data.cta.description;
-      root.querySelector("[data-cta-actions]").innerHTML =
-        actionLink(data.cta.primaryAction, "primary") +
-        actionLink(data.cta.secondaryAction, "secondary");
+      mountActionLinks(
+        root.querySelector("[data-cta-actions]"),
+        actionLink(data.cta.primaryAction, "primary"),
+        actionLink(data.cta.secondaryAction, "secondary")
+      );
 
       document.title = data.meta?.title || "AzkiVIP";
       const description = document.querySelector('meta[name="description"]');
