@@ -28,8 +28,6 @@
       {
         "title": "Visual Creation",
         "description": "Creating cinematic visuals and expressive artwork for the Minecraft ecosystem.",
-        "image": "./camera.webp",
-        "imageAlt": "Camera representing visual creation",
         "gradient": "visual",
         "tags": [
           "3D Renders",
@@ -40,8 +38,6 @@
       {
         "title": "Creative Technology",
         "description": "Building useful tools and digital experiences that make creativity more accessible.",
-        "image": "./command_block.webp",
-        "imageAlt": "Command block representing creative technology",
         "gradient": "technology",
         "tags": [
           "Web Development",
@@ -60,9 +56,7 @@
       "I'm always exploring new techniques, learning, and developing ideas into something useful or worth sharing."
     ],
     "image": "./about-char.webp",
-    "imageAlt": "AzkiVIP Minecraft character",
-    "overlayImage": "./camera.webp",
-    "overlayImageAlt": "Camera detail"
+    "imageAlt": "AzkiVIP Minecraft character"
   },
   "projects": [
     {
