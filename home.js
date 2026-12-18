@@ -26,6 +26,7 @@
       <article class="focus-item focus-item--${index === 0 ? "visual" : "technology"}">
         <div class="focus-item__art" aria-hidden="true">
           <div class="focus-item__gradient"></div>
+          <img src="${escapeHTML(item.image || "")}" alt="" loading="lazy">
           ${index === 0
             ? '<div class="focus-item__graphic focus-item__graphic--camera"><span class="focus-camera__top"></span><span class="focus-camera__lens"></span><span class="focus-camera__flash"></span></div>'
             : '<div class="focus-item__graphic focus-item__graphic--voxel">' + '<span></span>'.repeat(9) + '</div>'}
