@@ -1,7 +1,16 @@
 <style>
-.checkbox{display:inline-flex;align-items:center;gap:9px;color:var(--text);font-size:13px;cursor:pointer}
-.checkbox input{width:16px;height:16px;margin:0;accent-color:var(--primary)}
-.checkbox[data-disabled="true"]{opacity:.45;cursor:not-allowed}
+.checkbox{display:inline-flex;align-items:center;gap:10px;min-height:24px;color:var(--text);font:500 13px/1.45 var(--font-body);cursor:pointer;user-select:none}
+.checkbox input{appearance:none;-webkit-appearance:none;position:relative;display:grid;place-items:center;flex:0 0 18px;width:18px;height:18px;margin:0;border:1px solid var(--border-hover);border-radius:4px;background:var(--input-background);cursor:pointer;transition:background-color 140ms ease,border-color 140ms ease,box-shadow 140ms ease}
+.checkbox input::after{content:"";width:9px;height:5px;border:solid #fff;border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg) scale(.65);opacity:0;transition:transform 140ms ease,opacity 140ms ease}
+.checkbox input:hover{border-color:var(--secondary);background:var(--surface-hover)}
+.checkbox input:checked{border-color:var(--primary);background:var(--primary)}
+.checkbox input:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1);opacity:1}
+.checkbox input:focus-visible{outline:2px solid var(--secondary);outline-offset:3px}
+.checkbox input:disabled{border-color:var(--border);background:var(--raised-surface);cursor:not-allowed}
+.checkbox:has(input:disabled){color:var(--muted-text);cursor:not-allowed;opacity:.6}
+.checkbox input:checked:disabled{border-color:var(--border-hover);background:var(--raised-surface-hover)}
+.checkbox input:checked:disabled::after{border-color:var(--muted-text)}
+@media(prefers-reduced-motion:reduce){.checkbox input,.checkbox input::after{transition:none}}
 </style>
 <template data-component="checkbox"><label class="checkbox"><input type="checkbox"><span data-slot="label">Checkbox label</span></label></template>
-<template data-preview><section class="component-preview"><h2 class="component-preview__title">Checkboxes</h2><div class="component-preview__content"><label class="checkbox"><input type="checkbox"><span>Unchecked</span></label><label class="checkbox"><input type="checkbox" checked><span>Selected</span></label><label class="checkbox" data-disabled="true"><input type="checkbox" disabled><span>Disabled</span></label></div></section></template>
+<template data-preview><section class="component-preview"><h2 class="component-preview__title">Checkboxes</h2><div class="component-preview__content"><label class="checkbox"><input type="checkbox"><span>Unchecked</span></label><label class="checkbox"><input type="checkbox" checked><span>Selected</span></label><label class="checkbox"><input type="checkbox" disabled><span>Disabled</span></label><label class="checkbox"><input type="checkbox" checked disabled><span>Selected &amp; disabled</span></label></div></section></template>
