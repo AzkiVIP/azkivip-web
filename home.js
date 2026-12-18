@@ -7,7 +7,6 @@
     "navbar-mobile",
     "footer",
     "footer-mobile",
-    "social-links",
     "project-card",
     "work-card"
   ];
@@ -48,8 +47,8 @@
     image.src = data.image;
     image.alt = data.imageAlt || "";
     const overlay = root.querySelector("[data-about-overlay]");
-    overlay.src = data.overlayImage;
-    overlay.alt = data.overlayImageAlt || "";
+    if (data.overlayImage) { overlay.src = data.overlayImage; overlay.alt = data.overlayImageAlt || ""; overlay.hidden = false; }
+    else { overlay.hidden = true; }
   }
 
   function renderProjects(data) {
@@ -128,9 +127,6 @@
       root.querySelector("[data-desktop-footer]").append(desktopFooter);
       root.querySelector("[data-mobile-footer]").append(mobileFooter);
 
-      root.querySelectorAll('[data-slot="social-links"]').forEach(slot => {
-        slot.append(window.AzkiComponents.render("social-links"));
-      });
 
       root.querySelector("[data-hero-title]").innerHTML = data.hero.title
         .map((line, index) => `<span class="${index === 1 ? "hero-title__accent" : ""}">${escapeHTML(line)}</span>`)
