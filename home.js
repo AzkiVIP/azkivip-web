@@ -113,7 +113,7 @@
 
   async function init() {
     try {
-      const response = await fetch("./content/home.json", { cache: "no-cache" });
+      const response = await fetch("../../content/home.json", { cache: "no-cache" });
       if (!response.ok) throw new Error(`Homepage content could not be loaded (${response.status}).`);
       const data = await response.json();
 

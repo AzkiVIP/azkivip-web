@@ -9,9 +9,9 @@
       "Creative Tools"
     ],
     "description": "Creating cinematic visuals and useful creative tools for the Minecraft ecosystem.",
-    "image": "./character-img.webp",
+    "image": "./assets/images/character-img.webp",
     "imageAlt": "AzkiVIP Minecraft character render",
-    "background": "./blue_blackhole.png",
+    "background": "./assets/images/blue_blackhole.png",
     "primaryAction": {
       "label": "Discover My Projects",
       "href": "#featured-projects"
@@ -34,7 +34,7 @@
           "Cinematic Artwork",
           "Thumbnails & Graphics"
         ],
-        "image": "./camera.webp",
+        "image": "./assets/images/camera.webp",
         "imageAlt": "Camera representing visual creation"
       },
       {
@@ -46,7 +46,7 @@
           "Creative Applications",
           "Minecraft Mods"
         ],
-        "image": "./command_block.webp",
+        "image": "./assets/images/command_block.webp",
         "imageAlt": "Command block representing creative technology"
       }
     ]
@@ -59,9 +59,9 @@
       "I care about the thinking behind each piece, the concept, composition, lighting, and details that bring an idea together.",
       "I'm always exploring new techniques, learning, and developing ideas into something useful or worth sharing."
     ],
-    "image": "./about-char.webp",
+    "image": "./assets/images/about-char.webp",
     "imageAlt": "AzkiVIP Minecraft character",
-    "overlayImage": "./camera.webp",
+    "overlayImage": "./assets/images/camera.webp",
     "overlayImageAlt": "Camera detail"
   },
   "projects": [
@@ -92,7 +92,7 @@
   "featuredProjects": {
     "title": "Featured Projects",
     "description": "A closer look at the tools and ideas I'm building for the Minecraft and creative ecosystem.",
-    "image": "./section-img.webp",
+    "image": "./assets/images/section-img.webp",
     "imageAlt": "Cinematic Minecraft environment"
   },
   "cta": {

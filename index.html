@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./styles.css?v=20261218-home">
-<link rel="stylesheet" href="./home.css?v=20261218-home">
-<script src="./component-loader.js?v=20261218-home" defer></script>
-<script src="./home.js?v=20261218-home" defer></script>
+<link rel="stylesheet" href="./css/base.css?v=20261218-structure">
+<link rel="stylesheet" href="./css/pages/home.css?v=20261218-structure">
+<script src="./js/core/component-loader.js?v=20261218-structure" defer></script>
+<script src="./js/pages/home.js?v=20261218-structure" defer></script>
 </head>
 <body>
 <div id="site">
@@ -32,7 +32,7 @@
       <p class="home-hero__description" data-hero-description>Creating cinematic visuals and useful creative tools for the Minecraft ecosystem.</p>
       <div class="home-hero__actions" data-hero-actions></div>
     </div>
-    <div class="home-hero__visual"><img class="home-hero__character" data-hero-image src="./character-img.webp" alt="AzkiVIP Minecraft character render" fetchpriority="high"></div>
+    <div class="home-hero__visual"><img class="home-hero__character" data-hero-image src="./assets/images/character-img.webp" alt="AzkiVIP Minecraft character render" fetchpriority="high"></div>
   </div>
 </section>
 
@@ -59,7 +59,7 @@
     <div class="section-heading"><h2 data-project-title id="projects-title">Featured Projects</h2><p data-project-description>A closer look at the tools and ideas I'm building for the Minecraft and creative ecosystem.</p></div>
     <div class="projects-grid" data-projects aria-live="polite"></div>
   </div>
-  <div class="project-transition"><img data-project-transition-image src="./section-img.webp" alt="Cinematic Minecraft environment" loading="lazy"></div>
+  <div class="project-transition"><img data-project-transition-image src="./assets/images/section-img.webp" alt="Cinematic Minecraft environment" loading="lazy"></div>
 </section>
 
 <section class="home-section about-section" id="about" aria-labelledby="about-title">
@@ -71,8 +71,8 @@
       </div>
     </div>
     <div class="about-visual">
-      <img class="about-visual__character" data-about-image src="./about-char.webp" alt="AzkiVIP Minecraft character" loading="lazy">
-      <img class="about-visual__camera" data-about-overlay src="./camera.webp" alt="Camera detail" loading="lazy">
+      <img class="about-visual__character" data-about-image src="./assets/images/about-char.webp" alt="AzkiVIP Minecraft character" loading="lazy">
+      <img class="about-visual__camera" data-about-overlay src="./assets/images/camera.webp" alt="Camera detail" loading="lazy">
     </div>
   </div>
 </section>
