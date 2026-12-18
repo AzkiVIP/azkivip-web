@@ -28,8 +28,8 @@
           <div class="focus-item__gradient"></div>
           <img src="${escapeHTML(item.image || "")}" alt="" loading="lazy">
           ${index === 0
-            ? '<div class="focus-item__graphic focus-item__graphic--camera"><span class="focus-camera__top"></span><span class="focus-camera__lens"></span><span class="focus-camera__flash"></span></div>'
-            : '<div class="focus-item__graphic focus-item__graphic--voxel">' + '<span></span>'.repeat(9) + '</div>'}
+            ? '<div class="focus-item__graphic focus-item__graphic--camera" hidden><span class="focus-camera__top"></span><span class="focus-camera__lens"></span><span class="focus-camera__flash"></span></div>'
+            : '<div class="focus-item__graphic focus-item__graphic--voxel" hidden>' + '<span></span>'.repeat(9) + '</div>'}
         </div>
         <div class="focus-item__content">
           <h3>${escapeHTML(item.title)}</h3>
@@ -39,6 +39,7 @@
           </ul>
         </div>
       </article>`).join("");
+    host.querySelectorAll(".focus-item__art img").forEach(image => image.addEventListener("error", () => { image.hidden = true; image.nextElementSibling.hidden = false; }, { once: true }));
   }
 
   function renderAbout(data) {
