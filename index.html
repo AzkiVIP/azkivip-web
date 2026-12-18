@@ -6,13 +6,14 @@
 <meta name="theme-color" content="#08090B">
 <meta name="description" content="Minecraft visuals and creative technology by AzkiVIP.">
 <title>AzkiVIP — Minecraft Visuals &amp; Creative Technology</title>
-<link rel="icon" type="image/svg+xml" href="./azkivip-icon.svg">
+<link rel="icon" type="image/svg+xml" href="./assets/icons/azkivip-icon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./css/base.css?v=20261218-structure">
 <link rel="stylesheet" href="./css/pages/home.css?v=20261218-structure">
 <script src="./js/core/component-loader.js?v=20261218-structure" defer></script>
+<script src="./js/core/section-loader.js?v=20261218-sections" defer></script>
 <script src="./js/pages/home.js?v=20261218-structure" defer></script>
 </head>
 <body>
@@ -23,69 +24,7 @@
     <div class="home-header__mobile" data-mobile-nav></div>
   </div>
 </header>
-<main id="main-content">
-<section class="home-hero" id="home" aria-labelledby="home-hero-title">
-  <div class="home-hero__backdrop" data-hero-background aria-hidden="true"></div>
-  <div class="home-container home-hero__inner">
-    <div class="home-hero__copy">
-      <h1 id="home-hero-title" data-hero-title><span>Visual Storytelling</span><span class="hero-title__accent">Creative Tools</span></h1>
-      <p class="home-hero__description" data-hero-description>Creating cinematic visuals and useful creative tools for the Minecraft ecosystem.</p>
-      <div class="home-hero__actions" data-hero-actions></div>
-    </div>
-    <div class="home-hero__visual"><img class="home-hero__character" data-hero-image src="./assets/images/character-img.webp" alt="AzkiVIP Minecraft character render" fetchpriority="high"></div>
-  </div>
-</section>
-
-<section class="home-section works-section" id="selected-works" aria-labelledby="works-title">
-  <div class="home-container">
-    <div class="section-heading"><h2 id="works-title">Selected Works</h2><p>A selection of visual creations.</p></div>
-    <div class="works-grid" data-works aria-live="polite"></div>
-  </div>
-</section>
-
-<section class="home-section focus-section" id="focus" aria-labelledby="focus-title">
-  <div class="home-container">
-    <div class="section-heading"><h2 data-focus-title id="focus-title">Creative Focus</h2><p data-focus-description>Exploring creativity through visual art and technology.</p></div>
-    <div class="focus-section__items" data-focus-items>
-      <article class="focus-item"><div class="focus-item__art"></div><div class="focus-item__content"><h3>Visual Creation</h3></div></article>
-      <article class="focus-item"><div class="focus-item__art"></div><div class="focus-item__content"><h3>Creative Technology</h3></div></article>
-      <svg class="focus-connector" viewBox="0 0 108 150" aria-hidden="true"><path d="M8 8 C8 70 100 80 100 142"/><circle cx="8" cy="8" r="4"/><circle cx="100" cy="142" r="4"/></svg>
-    </div>
-  </div>
-</section>
-
-<section class="home-section projects-section" id="featured-projects" aria-labelledby="projects-title">
-  <div class="home-container">
-    <div class="section-heading"><h2 data-project-title id="projects-title">Featured Projects</h2><p data-project-description>A closer look at the tools and ideas I'm building for the Minecraft and creative ecosystem.</p></div>
-    <div class="projects-grid" data-projects aria-live="polite"></div>
-  </div>
-  <div class="project-transition"><img data-project-transition-image src="./assets/images/section-img.webp" alt="Cinematic Minecraft environment" loading="lazy"></div>
-</section>
-
-<section class="home-section about-section" id="about" aria-labelledby="about-title">
-  <div class="home-container about-section__inner">
-    <div class="about-section__copy">
-      <div class="section-heading"><h2 id="about-title">A Little About Me</h2></div>
-      <div class="about-copy" data-about-copy>
-        <p>I'm AzkiVIP, a creator exploring the intersection of Minecraft visuals and creative technology.</p>
-      </div>
-    </div>
-    <div class="about-visual">
-      <img class="about-visual__character" data-about-image src="./assets/images/about-char.webp" alt="AzkiVIP Minecraft character" loading="lazy">
-      <img class="about-visual__camera" data-about-overlay src="./assets/images/camera.webp" alt="Camera detail" loading="lazy">
-    </div>
-  </div>
-</section>
-
-<section class="home-cta-section" id="contact">
-  <div class="home-container">
-    <div class="home-cta">
-      <div class="home-cta__copy"><h2 data-cta-title>Let's Create Something Worth Sharing</h2><p data-cta-description>Have an idea for a visual project or creative tool? I'd be glad to hear about it.</p></div>
-      <div class="home-cta__actions" data-cta-actions></div>
-    </div>
-  </div>
-</section>
-</main>
+<main id="main-content"><div data-home-sections></div></main>
 <footer class="home-footer">
   <div class="home-footer__inner">
     <div class="home-footer__desktop" data-desktop-footer></div>

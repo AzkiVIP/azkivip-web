@@ -8,12 +8,12 @@ A lightweight, framework-free website and reusable component library built with 
 /
 ├── index.html                 # Home page entry
 ├── preview.html               # Reusable component catalog
-├── assets/images/             # Raster artwork and page imagery
-├── components/                # Reusable UI component templates (preserved)
+├── assets/\n│   ├── images/                # Raster artwork and page imagery\n│   └── icons/                 # SVG brand and interface icons
+├── components/                # Reusable UI component templates (preserved)\n├── sections/                  # Runtime-loaded homepage section templates
 ├── content/home.json          # Editable Home page content
 ├── css/
 │   ├── base.css               # Tokens, reset, typography and shared styles
-│   └── pages/home.css         # Home page styling
+│   ├── pages/home.css         # Shared homepage layout and responsive rules\n│   └── sections/              # One stylesheet per homepage section
 ├── js/
 │   ├── core/component-loader.js
 │   └── pages/

@@ -113,6 +113,7 @@
 
   async function init() {
     try {
+      await window.AzkiSections.loadAll(["hero", "selected-works", "creative-focus", "featured-projects", "about", "contact-cta"]);
       const response = await fetch("./content/home.json", { cache: "no-cache" });
       if (!response.ok) throw new Error(`Homepage content could not be loaded (${response.status}).`);
       const data = await response.json();
