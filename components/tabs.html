@@ -1,9 +1,0 @@
-<style>
-.tabs{display:flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--border);border-radius:8px;background:var(--surface)}
-.tabs__tab{min-height:32px;padding:0 13px;border:0;border-radius:5px;background:transparent;color:var(--muted-text);font-size:12px;font-weight:500;cursor:pointer}
-.tabs__tab:hover{color:var(--text)}
-.tabs__tab[aria-selected="true"]{background:var(--raised-surface);color:var(--text)}
-.tabs__panel{margin-top:12px;color:var(--muted-text);font-size:12px}
-</style>
-<template data-component="tabs"><div class="tabs" role="tablist" aria-label="Content tabs"><button class="tabs__tab" role="tab" aria-selected="true">Overview</button><button class="tabs__tab" role="tab" aria-selected="false">Details</button></div></template>
-<template data-preview><section class="component-preview"><h2 class="component-preview__title">Tabs</h2><div class="component-preview__content component-preview__content--stack"><div class="tabs" role="tablist" aria-label="Preview tabs"><button class="tabs__tab" role="tab" aria-selected="true" data-action="tab">Overview</button><button class="tabs__tab" role="tab" aria-selected="false" data-action="tab">Details</button><button class="tabs__tab" role="tab" aria-selected="false" data-action="tab">Activity</button></div><div class="tabs__panel" role="tabpanel">Overview content is selected.</div></div></section></template>
