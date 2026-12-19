@@ -1,42 +1,81 @@
 # AzkiVIP Web
 
-Repositori fondasi untuk **situs portofolio pribadi AzkiVIP**.
+Repositori situs portofolio pribadi AzkiVIP dan fondasi ekosistem kreatifnya.
 
-Situs ini dirancang untuk menampilkan karya kreatif AzkiVIP — terutama produksi visual Minecraft — bersama proyek-proyek teknologi kreatif pilihan.
+AzkiVIP adalah identitas kreator personal, bukan agensi atau perusahaan. Fokus utama situs adalah karya visual Minecraft; teknologi kreatif, proyek, produk digital, layanan, dan dukungan menjadi bagian pendukung.
 
-## Isi repositori
+**Brand line:** “Crafted to Stand Out.”
+
+## Status saat ini
+
+Repositori masih berada pada tahap fondasi dan dokumentasi. Dokumen arsitektur menjelaskan target sistem, bukan bukti bahwa fitur sudah tersedia.
+
+Belum boleh diasumsikan bahwa situs, dashboard admin, API, database, autentikasi, checkout, payment webhook, atau download entitlement sudah diimplementasikan. Periksa source dan konfigurasi aktual sebelum menjalankan build, test, atau deployment.
+
+## Struktur repositori
 
 ```text
 /
 ├── assets/
-│   ├── images/       # Karya kreator dan aset visual
-│   └── icons/        # Ikon SVG untuk brand dan antarmuka
-├── AGENTS.md         # Instruksi untuk coding agent
-├── DESIGN.md         # Arah visual dan aturan desain
-└── README.md         # Gambaran umum repositori
+│   ├── images/
+│   └── icons/
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── DATABASE.md
+│   ├── API.md
+│   ├── SECURITY.md
+│   ├── DEPLOYMENT.md
+│   ├── OPERATIONS.md
+│   └── DOWNLOAD-DELIVERY.md
+├── AGENTS.md
+├── DESIGN.md
+└── README.md
 ```
 
-## Dokumentasi proyek
+## Dokumentasi
 
-- [DESIGN.md](DESIGN.md) — arah brand, prinsip visual, warna, tipografi, layout, dan checklist penerimaan desain.
-- [AGENTS.md](AGENTS.md) — instruksi khusus repositori untuk coding agent.
+| Dokumen | Isi |
+|---|---|
+| [DESIGN.md](DESIGN.md) | Brand direction, sistem visual, warna, tipografi, layout, dan acceptance checklist |
+| [AGENTS.md](AGENTS.md) | Aturan kerja coding agent |
+| [Architecture](docs/ARCHITECTURE.md) | Tujuan produk, target stack, komponen, domain, dan alur sistem |
+| [Database](docs/DATABASE.md) | Entitas, relasi, index, migration, dan retensi data |
+| [API](docs/API.md) | Kontrak endpoint, checkout, webhook, upload, dan download |
+| [Security](docs/SECURITY.md) | Admin access, TOTP, passkey, session, payment, dan file security |
+| [Deployment](docs/DEPLOYMENT.md) | Environment Cloudflare, release pipeline, migration, dan rollback |
+| [Operations](docs/OPERATIONS.md) | Prosedur admin, backup, monitoring, dan incident response |
+| [Download delivery](docs/DOWNLOAD-DELIVERY.md) | Pemisahan distribusi file gratis dan berbayar |
 
-## Arah teknis
+## Target arsitektur
 
-Arah teknis awal proyek adalah implementasi tanpa framework menggunakan HTML, CSS, dan Vanilla JavaScript. Pertahankan runtime dependencies seminimal mungkin kecuali pemilik proyek secara eksplisit menyetujui perubahan.
+- Frontend: React + TypeScript + Vite.
+- API/runtime: Cloudflare Workers + Hono.
+- Database: Cloudflare D1 + Drizzle ORM.
+- File storage: Cloudflare R2.
+- Admin perimeter: Cloudflare Access.
+- Public free downloads: direct R2 custom domain + CDN, tanpa Worker invocation.
+- Paid downloads: entitlement validation lalu temporary signed URL melalui S3-compatible R2 endpoint.
 
-Saat ini repositori belum memiliki entry point situs atau aplikasi yang dapat dijalankan. Jangan menganggap perintah preview lokal, build, atau test sudah tersedia sebelum file implementasi ditambahkan.
+Stack tersebut adalah target yang didokumentasikan, bukan dependency yang sudah terpasang. Sebelum implementasi dimulai, periksa keputusan yang masih TBD di docs/ARCHITECTURE.md.
 
-## Preview lokal
+## Keputusan produk
 
-Belum ada entry point situs yang dapat di-preview. Setelah `index.html` ditambahkan, repositori dapat dijalankan melalui server lokal dengan perintah:
+- Situs menampilkan karya, proyek, produk digital, layanan kreatif, dan dukungan sukarela.
+- Pembayaran mencakup produk digital, pemesanan layanan, dan dukungan.
+- Admin MFA mendukung TOTP serta passkey/WebAuthn.
+- Download tersedia untuk proyek gratis dan produk berbayar.
+- Backup operasional ditargetkan 30 hari dan dapat dikonfigurasi.
+- Tidak ada formulir kontak umum.
+- Pengunjung tidak perlu membuat customer account untuk browsing/checkout pada tahap awal.
 
-```bash
-python -m http.server 8000
-```
+## Download gratis
 
-Kemudian buka `http://localhost:8000/` di browser.
+File gratis yang telah disetujui dipublikasikan langsung melalui custom domain R2. Request file tidak melewati Worker/API sehingga tidak mengonsumsi kuota Worker invocation. HTTP request tetap terjadi; cache miss masih dapat menggunakan operasi baca R2. Lihat docs/DOWNLOAD-DELIVERY.md.
 
-## Cakupan proyek
+## Development
 
-Repositori ini ditujukan untuk portofolio kreator dan proyek-proyek terkait. Layanan backend, akun, commerce, pemrosesan pembayaran, dan unduhan yang dilindungi belum menjadi bagian dari fondasi ini.
+Belum ada command development/build/test yang dapat dinyatakan aktif karena source aplikasi dan package manifest belum tersedia. Setelah implementasi ditambahkan, dokumentasikan command yang benar-benar ada di konfigurasi proyek.
+
+## Keputusan yang masih terbuka
+
+Payment provider, email transaksional provider, domain/hostname, batas upload, aturan refund, kebijakan retensi transaksi/audit, serta kebijakan legal/privacy harus diputuskan sebelum production launch. Lihat dokumen arsitektur dan deployment.
