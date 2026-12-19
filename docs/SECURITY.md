@@ -41,7 +41,20 @@ Ketentuan:
 
 Cloudflare Access dan MFA aplikasi memiliki konfigurasi serta cakupan berbeda. Jangan menganggap Access otomatis menyediakan passkey/TOTP aplikasi tanpa verifikasi kemampuan dan konfigurasi produk yang dipilih.
 
-## 3. Session dan authorization
+## 3. Customer account security
+
+- Customer account dibuat otomatis setelah pembayaran produk atau dukungan berhasil; jangan menyediakan public account creation yang memungkinkan klaim order orang lain.
+- Verifikasi kepemilikan email sebelum mengaktifkan akses akun atau mengaitkan order/entitlement ke akun yang sudah ada.
+- Email yang sama tanpa verifikasi bukan bukti bahwa dua order/identitas boleh digabung.
+- Customer sessions harus memakai cookie `HttpOnly`, `Secure`, dan `SameSite` yang sesuai; simpan token sesi dalam bentuk hash bila memakai session token opaque.
+- Challenge verifikasi/login harus singkat masa berlakunya, sekali pakai, disimpan sebagai hash, memiliki batas percobaan, dan dilindungi rate limit.
+- Authorization untuk My Products harus memeriksa account ownership di server pada setiap request; jangan menerima `customer_account_id` dari client sebagai bukti kepemilikan.
+- Customer auth terpisah dari admin auth dan kewajiban MFA admin. Metode autentikasi pelanggan belum diputuskan.
+- Setelah 24 bulan tanpa aktivitas akun terautentikasi yang bermakna, akun dapat dinonaktifkan setelah pemberitahuan. Pengguna dapat memperpanjang masa aktif melalui tindakan terautentikasi.
+- Deactivation mencabut sesi dan memblokir login normal, tetapi tidak menghapus order, payment records, atau entitlement. Reaktivasi memerlukan verifikasi email.
+- Tetapkan jadwal pemberitahuan, prosedur reaktivasi, dan retensi data pribadi sebelum production.
+
+## 4. Session dan authorization
 
 - Gunakan cookie `HttpOnly`, `Secure`, dan `SameSite` yang sesuai.
 - Rotasi session ID setelah login dan perubahan privilege.
@@ -53,7 +66,7 @@ Cloudflare Access dan MFA aplikasi memiliki konfigurasi serta cakupan berbeda. J
 - Verifikasi identity header/token Access sesuai dokumentasi resmi.
 - Jangan izinkan direct origin bypass yang melewati Access policy.
 
-## 4. Data dan secrets
+## 5. Data dan secrets
 
 - TLS untuk seluruh koneksi publik.
 - Secret hanya melalui Cloudflare secret bindings atau secret manager.
@@ -64,9 +77,10 @@ Cloudflare Access dan MFA aplikasi memiliki konfigurasi serta cakupan berbeda. J
 - Terapkan minimisasi data pribadi dan kebijakan retensi.
 - Gunakan prepared statements/ORM parameterization.
 
-## 5. Payment security
+## 6. Payment security
 
-- Gunakan hosted checkout dari provider yang dipilih.
+- Gunakan integrasi checkout Midtrans yang dipilih setelah metode/produk Midtrans diverifikasi.
+- Verifikasi notifikasi Midtrans sesuai dokumentasi resminya; jangan mengandalkan redirect browser.
 - Jangan menangani atau menyimpan data kartu.
 - Verifikasi webhook signature dan payload sesuai provider.
 - Validasi amount, currency, merchant, order reference, dan status.
@@ -75,7 +89,7 @@ Cloudflare Access dan MFA aplikasi memiliki konfigurasi serta cakupan berbeda. J
 - Refund, dispute, dan chargeback harus mengubah status order serta entitlement.
 - Catat setiap perubahan status finansial.
 
-## 6. File upload dan storage
+## 7. File upload dan storage
 
 - Allowlist extension dan MIME; verifikasi magic bytes.
 - Terapkan batas ukuran, rate limit, checksum, dan nama object acak.
@@ -89,7 +103,7 @@ Cloudflare Access dan MFA aplikasi memiliki konfigurasi serta cakupan berbeda. J
 - Signed URL adalah bearer token; expiry pendek dan jangan pernah dicatat.
 - Signed URL R2 berlaku sampai expiry dan tidak bisa dianggap langsung revoked setelah diterbitkan.
 
-## 7. Web application security
+## 8. Web application security
 
 - Encode output dan sanitasi rich text berdasarkan allowlist.
 - Terapkan CSP, HSTS, frame protections, dan content-type protections setelah diuji terhadap aplikasi.
@@ -101,7 +115,7 @@ Cloudflare Access dan MFA aplikasi memiliki konfigurasi serta cakupan berbeda. J
 - Batasi CORS ke origin yang diperlukan.
 - Gunakan request ID untuk tracing tanpa memasukkan data rahasia.
 
-## 8. Audit dan incident response
+## 9. Audit dan incident response
 
 Audit log minimal mencakup:
 - Login, logout, MFA enrollment/reset/recovery.
@@ -119,13 +133,17 @@ Jika terjadi insiden:
 5. Pulihkan dari backup yang diverifikasi bila diperlukan.
 6. Dokumentasikan dampak dan tindakan korektif.
 
-## 9. Security release gate
+## 10. Security release gate
 
 - [ ] MFA TOTP dan passkey diuji pada perangkat/browser yang didukung.
 - [ ] Admin tidak dapat diakses tanpa Access policy.
 - [ ] API memverifikasi identitas dan authorization per action.
 - [ ] CSRF, XSS, IDOR, injection, dan rate-limit checks lulus.
-- [ ] Webhook signature dan idempotency diuji.
+- [ ] Midtrans webhook signature/notification validation dan idempotency diuji.
+- [ ] Customer email verification mencegah account/order takeover dan salah-link antar akun.
+- [ ] My Products menerapkan ownership check server-side dan diuji terhadap IDOR.
+- [ ] Customer login challenge, rate limit, session revocation, dan deactivation flow diuji.
+- [ ] Akun 24 bulan tidak aktif dapat diperpanjang; deactivation tidak menghapus entitlement.
 - [ ] File privat tidak dapat diakses melalui public custom domain.
 - [ ] Upload validation diuji dengan file malformed dan MIME spoofing.
 - [ ] Secret tidak muncul di source, bundle, atau log.
