@@ -63,10 +63,14 @@ Stack tersebut adalah target yang didokumentasikan, bukan dependency yang sudah 
 - Situs menampilkan karya, proyek, produk digital, layanan kreatif, dan dukungan sukarela.
 - Pembayaran mencakup produk digital, pemesanan layanan, dan dukungan.
 - Admin MFA mendukung TOTP serta passkey/WebAuthn.
+- Payment gateway yang dipilih adalah Midtrans.
+- Akun pelanggan dibuat otomatis setelah pembayaran produk atau dukungan berhasil dan email diverifikasi.
+- Produk yang telah dibeli dapat diakses melalui area akun My Products.
+- Akun dinonaktifkan setelah 24 bulan tanpa aktivitas bermakna, dengan pemberitahuan dan opsi perpanjangan; riwayat transaksi dan hak akses produk tetap dipertahankan.
 - Download tersedia untuk proyek gratis dan produk berbayar.
 - Backup operasional ditargetkan 30 hari dan dapat dikonfigurasi.
 - Tidak ada formulir kontak umum.
-- Pengunjung tidak perlu membuat customer account untuk browsing/checkout pada tahap awal.
+- Pengunjung tidak perlu registrasi manual sebelum checkout; akun pelanggan dibuat otomatis setelah pembayaran produk atau dukungan berhasil dan email diverifikasi.
 
 ## Download gratis
 
@@ -78,4 +82,4 @@ Belum ada command development/build/test yang dapat dinyatakan aktif karena sour
 
 ## Keputusan yang masih terbuka
 
-Payment provider, email transaksional provider, domain/hostname, batas upload, aturan refund, kebijakan retensi transaksi/audit, serta kebijakan legal/privacy harus diputuskan sebelum production launch. Lihat dokumen arsitektur dan deployment.
+Metode autentikasi pelanggan, konfigurasi produk/API Midtrans, email transaksional provider, domain/hostname, batas upload, aturan refund, kebijakan retensi transaksi/audit, jadwal pemberitahuan akun tidak aktif, serta kebijakan legal/privacy harus diputuskan sebelum production launch. Lihat dokumen arsitektur dan deployment.
