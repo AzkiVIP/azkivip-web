@@ -13,7 +13,9 @@ Dokumentasi menjelaskan target sistem. Jangan menyimpulkan fitur telah diimpleme
 - Teknologi kreatif, mod, tool, aplikasi, produk digital, layanan, dan dukungan merupakan fokus pendukung.
 - Jangan menggeser situs menjadi template SaaS generik.
 - Tidak ada general contact form.
-- Tahap awal tidak memerlukan customer account; guest checkout menjadi dasar.
+- Tidak ada registrasi manual sebagai prasyarat checkout. Akun pelanggan dibuat otomatis setelah pembayaran produk atau dukungan berhasil dan kepemilikan email diverifikasi.
+- Pelanggan mengakses produk yang dibeli melalui area akun **My Products**.
+- Akun dinonaktifkan setelah 24 bulan tanpa aktivitas akun terautentikasi yang bermakna; beri pemberitahuan dan sediakan opsi memperpanjang. Deactivation tidak menghapus riwayat transaksi atau entitlement.
 - Jangan menambah fitur di luar scope tanpa kebutuhan dan persetujuan yang jelas.
 
 ## 3. Status repository
@@ -38,7 +40,8 @@ Ini adalah target yang terdokumentasi, bukan bukti dependency atau konfigurasi t
 - Admin dashboard harus dibatasi Cloudflare Access dan otorisasi aplikasi.
 - MFA aplikasi wajib mendukung TOTP dan passkey/WebAuthn.
 - Tidak ada public admin registration.
-- Pembayaran hanya dianggap valid setelah webhook signature diverifikasi.
+- Payment gateway yang dipilih adalah Midtrans; detail integrasi harus mengikuti dokumentasi resmi Midtrans yang diverifikasi saat implementasi.
+- Pembayaran hanya dianggap valid setelah notifikasi/webhook Midtrans diverifikasi.
 - Redirect browser bukan bukti pembayaran.
 - File gratis yang disetujui disajikan langsung dari R2 custom domain; download tidak boleh melewati Worker.
 - File berbayar harus berada di private R2 dan hanya diberikan setelah entitlement valid.
@@ -57,7 +60,7 @@ Ini adalah target yang terdokumentasi, bukan bukti dependency atau konfigurasi t
 - Publish harus memiliki revision/audit trail.
 - Jangan menghapus transaksi/audit record hanya untuk merapikan data.
 - Target backup operasional 30 hari dapat dikonfigurasi; jangan menyamakan ini dengan D1 Time Travel.
-- Provider pembayaran, email transaksional, domain, batas upload, dan aturan refund masih TBD.
+- Email transaksional, domain, batas upload, konfigurasi produk/API Midtrans, dan aturan refund masih TBD.
 
 ## 7. Design implementation
 
