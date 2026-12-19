@@ -71,7 +71,19 @@ Ini adalah target yang terdokumentasi, bukan bukti dependency atau konfigurasi t
 - Hormati keyboard navigation dan prefers-reduced-motion.
 - Jangan menimpa styling internal komponen dari tingkat halaman tanpa alasan jelas.
 
-## 8. Engineering quality
+## 8. Change control dan dokumentasi
+
+- Perlakukan `REQUIREMENTS.md` sebagai indeks kebutuhan lintas dokumen; setiap requirement memiliki ID stabil, status, dan referensi dokumen.
+- Keputusan yang telah dikonfirmasi pengguna harus langsung diterapkan pada seluruh dokumen terdampak dalam perubahan yang sama, bukan dibiarkan hanya di chat.
+- Sebelum mengedit, fetch versi terbaru file dan SHA dari branch target. Jangan menimpa perubahan baru dengan salinan lama.
+- Pertahankan requirement dan keputusan yang sudah ada. Jangan menghapus, mengganti, atau melemahkan requirement tanpa alasan dan catatan perubahan yang jelas.
+- Jika satu perubahan memengaruhi arsitektur, schema, API, security, deployment, atau operations, perbarui semua dokumen yang terdampak dan cek konsistensinya.
+- Simpan keputusan arsitektur yang telah disepakati dalam `docs/adr/`; proposal atau opsi yang belum disetujui harus tetap diberi status proposed/TBD, bukan dicatat sebagai keputusan final.
+- Gunakan `docs/GLOSSARY.md` untuk istilah domain agar istilah seperti account, order, payment, entitlement, download issuance, dan file transfer tidak tertukar.
+- Tandai hal yang belum diputuskan sebagai TBD dan jangan mengubah TBD menjadi fakta hanya karena ada rekomendasi.
+- Setelah perubahan, periksa diff, link/path dokumen, konflik antar dokumen, dan requirement traceability. Laporkan apa yang benar-benar berubah dan apa yang belum diverifikasi.
+
+## 9. Engineering quality
 
 - Validasi input di server.
 - Gunakan prepared statements/ORM parameterization.

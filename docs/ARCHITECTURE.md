@@ -99,7 +99,7 @@ Istilah “langsung berubah” berarti setelah admin menekan Publish dan server 
 3. Midtrans mengirim notifikasi pembayaran ke webhook.
 4. Server memverifikasi notifikasi sesuai dokumentasi resmi Midtrans, termasuk signature, referensi order, nominal, mata uang, dan status.
 5. Server memperbarui order secara idempotent.
-6. Setelah pembayaran berhasil, sistem membuat atau mengaitkan akun pelanggan berdasarkan email yang kepemilikannya diverifikasi, lalu membuat entitlement.
+6. Setelah pembayaran berhasil diverifikasi, sistem memulai provisioning akun pelanggan. Akun baru dapat digunakan dan order/entitlement dapat diklaim setelah kepemilikan email diverifikasi; jika email belum diverifikasi, simpan claim dalam status pending.
 7. Produk tampil pada **My Products**. Email digunakan untuk receipt, verifikasi, dan pemulihan akses; email bukan satu-satunya tempat penyimpanan akses.
 
 ### Pemesanan layanan
@@ -114,7 +114,7 @@ Istilah “langsung berubah” berarti setelah admin menekan Publish dan server 
 1. Pengunjung memilih nominal atau nominal yang disediakan.
 2. Server membuat order bertipe support.
 3. Pembayaran diverifikasi melalui webhook Midtrans.
-4. Setelah pembayaran berhasil dan email diverifikasi, sistem membuat atau mengaitkan akun pelanggan.
+4. Setelah pembayaran berhasil diverifikasi, sistem memulai provisioning atau pengaitan akun pelanggan. Akun/claim menunggu verifikasi email sebelum dapat digunakan.
 5. Transaksi dicatat sebagai dukungan, bukan pembelian produk; donasi tidak otomatis memberikan entitlement produk.
 
 ## 8. Batas arsitektur
@@ -122,19 +122,19 @@ Istilah “langsung berubah” berarti setelah admin menekan Publish dan server 
 - Tidak ada registrasi akun manual sebelum transaksi. Akun pelanggan dibuat otomatis setelah pembayaran produk atau dukungan berhasil dan kepemilikan email diverifikasi.
 - Akun pelanggan menyediakan halaman **My Products** untuk mengakses produk yang telah dibeli. Akses produk tidak hanya bergantung pada tautan email.
 - Akun dinonaktifkan setelah 24 bulan tanpa aktivitas akun yang memenuhi definisi aktivitas. Pengguna diberi pemberitahuan dan dapat memperpanjang masa aktif. Penonaktifan tidak menghapus riwayat transaksi atau hak akses produk.
-- Detail metode login pelanggan, jadwal pemberitahuan, dan kebijakan penghapusan data pribadi masih harus ditetapkan sebelum produksi.
+- Metode login pelanggan, jadwal pemberitahuan, dan kebijakan penghapusan data pribadi masih harus ditetapkan sebelum produksi. Akun pelanggan dibuat untuk order produk dan dukungan yang pembayarannya terverifikasi; apakah order layanan juga membuat akun masih TBD.
 - Tidak ada general contact form.
 - Tidak ada upload video pada tahap awal kecuali kebutuhan dan biaya telah dievaluasi.
 - Tidak menyimpan nomor kartu atau data pembayaran sensitif; gunakan hosted checkout provider.
 - Jangan menambahkan microservices, queue, search engine, atau analytics kompleks sebelum kebutuhan terukur.
-- Provider pembayaran, email transaksional, domain, batas upload, dan aturan pajak/administrasi masih TBD.
+- Midtrans telah dipilih sebagai payment gateway. Produk/API checkout, metode pembayaran yang diaktifkan, email transaksional, domain, batas upload, dan aturan pajak/administrasi masih TBD.
 
 ## 9. Keputusan yang masih terbuka
 
 | Keputusan | Status |
 |---|---|
 | Domain dan hostname final | TBD |
-| Payment provider | Midtrans dipilih; produk/API checkout dan konfigurasi metode pembayaran TBD |
+| Payment gateway | Midtrans dipilih; produk/API checkout dan konfigurasi metode pembayaran TBD |
 | Mata uang | TBD |
 | Email transactional provider | TBD |
 | Batas ukuran dan allowlist upload | TBD |

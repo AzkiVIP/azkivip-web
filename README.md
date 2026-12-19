@@ -45,6 +45,9 @@ Belum boleh diasumsikan bahwa situs, dashboard admin, API, database, autentikasi
 | [Deployment](docs/DEPLOYMENT.md) | Environment Cloudflare, release pipeline, migration, dan rollback |
 | [Operations](docs/OPERATIONS.md) | Prosedur admin, backup, monitoring, dan incident response |
 | [Download delivery](docs/DOWNLOAD-DELIVERY.md) | Pemisahan distribusi file gratis dan berbayar |
+| [Requirements](REQUIREMENTS.md) | ID kebutuhan, status, sumber keputusan, dan acceptance criteria |
+| [Glossary](docs/GLOSSARY.md) | Istilah domain dan definisi konsisten |
+| [ADRs](docs/adr/) | Catatan keputusan arsitektur yang sudah dikunci dan yang masih terbuka |
 
 ## Target arsitektur
 
@@ -70,7 +73,6 @@ Stack tersebut adalah target yang didokumentasikan, bukan dependency yang sudah 
 - Download tersedia untuk proyek gratis dan produk berbayar.
 - Backup operasional ditargetkan 30 hari dan dapat dikonfigurasi.
 - Tidak ada formulir kontak umum.
-- Pengunjung tidak perlu registrasi manual sebelum checkout; akun pelanggan dibuat otomatis setelah pembayaran produk atau dukungan berhasil dan email diverifikasi.
 
 ## Download gratis
 
@@ -82,4 +84,4 @@ Belum ada command development/build/test yang dapat dinyatakan aktif karena sour
 
 ## Keputusan yang masih terbuka
 
-Metode autentikasi pelanggan, konfigurasi produk/API Midtrans, email transaksional provider, domain/hostname, batas upload, aturan refund, kebijakan retensi transaksi/audit, jadwal pemberitahuan akun tidak aktif, serta kebijakan legal/privacy harus diputuskan sebelum production launch. Lihat dokumen arsitektur dan deployment.
+Metode autentikasi pelanggan, pilihan produk/API checkout Midtrans, email transaksional provider, domain/hostname, batas upload, aturan refund, kebijakan retensi transaksi/audit, jadwal pemberitahuan akun tidak aktif, SSR/SEO delivery strategy, dan kebijakan legal/privacy masih perlu diputuskan sebelum production launch. Lihat dokumen arsitektur dan deployment.
