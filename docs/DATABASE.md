@@ -1,0 +1,145 @@
+# Database Specification
+
+**Status:** logical schema proposal; belum ada migration atau database aktif.  
+**Target:** Cloudflare D1 + Drizzle ORM.
+
+## 1. Prinsip data
+
+- Gunakan primary key opaque (UUID/ULID) dan foreign key yang konsisten.
+- Simpan waktu sebagai UTC Unix milliseconds atau format ISO 8601 yang konsisten; pilih satu saat implementasi.
+- Uang disimpan sebagai integer minor units, bukan floating point. Simpan kode mata uang ISO 4217.
+- Simpan status sebagai enum/string terbatas yang divalidasi di aplikasi.
+- Jangan simpan data kartu pembayaran.
+- Jangan simpan password customer karena tidak ada customer account pada tahap awal.
+- Simpan hanya data pribadi yang diperlukan untuk order, receipt, dan delivery.
+- Semua perubahan penting harus memiliki audit trail.
+
+## 2. Entitas inti
+
+### Content dan portfolio
+
+| Tabel | Fungsi | Field utama |
+|---|---|---|
+| `works` | Karya portofolio | id, slug, status, featured, published_at, sort_order |
+| `work_translations` | Konten bahasa | work_id, locale, title, summary, body, alt_text |
+| `projects` | Proyek teknologi/produk kreatif | id, slug, status, repository_url, demo_url |
+| `project_translations` | Teks proyek per bahasa | project_id, locale, title, description |
+| `content_revisions` | Riwayat revisi | id, entity_type, entity_id, revision, snapshot_json, created_at |
+
+Status konten minimal: `draft`, `published`, `archived`. Public query hanya boleh mengembalikan `published`.
+
+### Media dan file
+
+| Tabel | Fungsi | Field utama |
+|---|---|---|
+| `assets` | Metadata objek R2 | id, object_key, bucket_class, visibility, mime_type, size_bytes, checksum, status |
+| `asset_usages` | Relasi aset ke konten | asset_id, entity_type, entity_id, usage_role |
+
+Visibility: `public`, `private`, `staging`. Status: `pending_review`, `approved`, `rejected`, `deleted`.
+
+Jangan simpan URL signed sebagai data permanen. Simpan object key dan metadata; signed URL dibuat saat diperlukan.
+
+### Produk dan layanan
+
+| Tabel | Fungsi | Field utama |
+|---|---|---|
+| `products` | Katalog produk digital | id, slug, status, price_minor, currency, download_asset_id |
+| `product_translations` | Nama/deskripsi produk | product_id, locale, title, description |
+| `services` | Katalog layanan kreatif | id, slug, status, pricing_mode, base_price_minor, currency |
+| `service_translations` | Deskripsi layanan | service_id, locale, title, description, brief_schema_json |
+
+Harga dan ketersediaan harus divalidasi ulang di server saat order dibuat. Jangan mempercayai harga dari browser.
+
+### Order, pembayaran, dan entitlement
+
+| Tabel | Fungsi | Field utama |
+|---|---|---|
+| `orders` | Order produk, layanan, atau support | id, order_number, type, customer_email, status, currency, total_minor |
+| `order_items` | Snapshot item dan harga | id, order_id, item_type, item_id, title_snapshot, quantity, unit_price_minor, metadata_json |
+| `payment_transactions` | Referensi transaksi provider | id, order_id, provider, provider_reference, status, amount_minor, currency |
+| `payment_events` | Webhook event untuk idempotency | id, provider, provider_event_id, payload_digest, processed_at |
+| `download_entitlements` | Hak akses file berbayar | id, order_item_id, asset_id, status, expires_at, download_limit |
+| `download_tokens` | Token akses download | id, entitlement_id, token_hash, expires_at, used_count, revoked_at |
+
+Order type: `product`, `service`, `support`. Order status minimal: `pending`, `paid`, `processing`, `completed`, `cancelled`, `refunded`, `failed`. Definisi transisi final harus ditetapkan bersama payment provider.
+
+Token download disimpan dalam bentuk hash. Token mentah hanya ditampilkan/dikirim satu kali. Jangan mencatat token atau signed URL di log.
+
+### Operasional
+
+| Tabel | Fungsi | Field utama |
+|---|---|---|
+| `admin_audit_logs` | Aktivitas admin | id, actor, action, entity_type, entity_id, metadata_json, created_at |
+| `backup_runs` | Catatan backup terjadwal/manual | id, scope, object_key, status, checksum, created_at |
+| `app_settings` | Pengaturan non-secret | key, value_json, updated_at |
+
+Secret provider, API token, dan signing key tidak boleh disimpan dalam `app_settings`; gunakan Cloudflare secrets/environment bindings.
+
+## 3. Relasi penting
+
+- `works` 1:N `work_translations`
+- `projects` 1:N `project_translations`
+- `assets` N:M konten melalui `asset_usages`
+- `products` 1:N `product_translations`
+- `services` 1:N `service_translations`
+- `orders` 1:N `order_items`
+- `orders` 1:N `payment_transactions`
+- `payment_events` memiliki unique constraint pada pasangan provider + provider_event_id
+- `order_items` 1:N `download_entitlements` bila produk memiliki lebih dari satu file
+
+## 4. Index dan constraint
+
+Implementasi minimal perlu:
+- Unique index untuk slug pada masing-masing resource.
+- Unique index untuk `(entity_type, entity_id, revision)`.
+- Unique index untuk `(provider, provider_event_id)`.
+- Index untuk order status + created_at.
+- Index untuk customer_email + created_at bila pencarian admin membutuhkannya.
+- Index untuk token_hash dan entitlement status/expiry.
+- Foreign key dengan aturan delete yang eksplisit; hindari cascade delete pada transaksi dan audit log.
+- Constraint amount/quantity tidak negatif dan currency tidak kosong.
+
+## 5. Draft, publish, dan revision
+
+- Draft dapat diedit tanpa mengubah konten publik.
+- Publish menyimpan revision baru dan timestamp.
+- Unpublish menghapus resource dari public query, bukan menghapus riwayat.
+- Perubahan kritis harus memiliki actor dan audit log.
+- Gunakan optimistic concurrency (revision/version) agar dua sesi admin tidak diam-diam saling menimpa.
+- Preview harus memakai endpoint admin terautentikasi atau preview token berumur pendek.
+
+## 6. Backup dan retensi
+
+Target retensi backup operasional adalah **30 hari dan dapat dikonfigurasi**.
+
+- D1 Time Travel adalah mekanisme point-in-time recovery bawaan Cloudflare; retensi bergantung pada plan (lihat dokumentasi Cloudflare). Jangan menyamakan Time Travel dengan backup independen yang dapat dipindahkan.
+- Untuk backup yang independen, jadwalkan export/snapshot D1 ke R2 dan verifikasi restore secara berkala.
+- File R2 perlu strategi backup/versioning tersendiri; backup database tidak mencadangkan byte objek.
+- Backup harus mencatat checksum, timestamp, scope, status, dan hasil verifikasi.
+- Jangan menghapus backup terakhir yang diketahui valid sebelum pengganti diverifikasi.
+- Uji pemulihan setidaknya sebelum peluncuran dan setelah perubahan skema besar.
+
+## 7. Data minimization dan lifecycle
+
+- Simpan email pelanggan hanya untuk pemrosesan order, receipt, dan delivery.
+- Jangan mengumpulkan alamat fisik jika produk digital/layanan tidak membutuhkannya.
+- Tetapkan kebijakan retensi untuk order, transaksi, webhook payload, dan audit log sebelum produksi.
+- Hapus atau redaksi data pribadi sesuai kewajiban hukum yang berlaku, tanpa merusak catatan transaksi yang wajib dipertahankan.
+- Jangan menganggap backup 30 hari sebagai retensi semua data bisnis.
+
+## 8. Migration
+
+- Semua perubahan skema melalui migration yang tersimpan di version control.
+- Uji migration pada database lokal/staging sebelum produksi.
+- Migration produksi harus memiliki rencana rollback/restore.
+- Jangan mengedit schema produksi secara manual tanpa migration.
+- Simpan generated SQL dan schema source secara konsisten.
+
+## 9. Belum diputuskan
+
+- Format ID final.
+- Zona waktu/format timestamp final.
+- Lama retensi order, payment event, dan audit log.
+- Kebijakan refund dan entitlement revoke.
+- Batas unduhan per order.
+- Apakah satu produk dapat memiliki beberapa file/versi.
