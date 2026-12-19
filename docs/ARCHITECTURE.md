@@ -51,7 +51,8 @@ Jangan menganggap placeholder sebagai domain yang sudah dimiliki.
 - Mengambil konten yang berstatus published melalui API/cache.
 - Menampilkan karya, proyek, produk, layanan, dan halaman dukungan.
 - Tidak memerlukan akun untuk browsing.
-- Checkout dapat dimulai sebagai guest; email diperlukan untuk receipt dan delivery.
+- Browsing tetap terbuka. Checkout produk dan dukungan tidak memerlukan registrasi manual; setelah pembayaran terverifikasi, sistem membuat akun pelanggan otomatis berdasarkan email yang diverifikasi.
+- Pelanggan dapat login ke area akun dan membuka **My Products** untuk mengakses produk yang telah dibeli.
 
 ### Admin dashboard
 - Hanya admin yang diizinkan dapat masuk.
@@ -93,13 +94,13 @@ Istilah “langsung berubah” berarti setelah admin menekan Publish dan server 
 7. Public API menyajikan versi terbaru.
 
 ### Pembelian produk
-1. Pengunjung memilih produk dan memulai checkout.
-2. Server membuat order pending dan hosted checkout session.
-3. Payment provider mengirim webhook.
-4. Server memverifikasi signature dan status transaksi.
+1. Pengunjung memilih produk, mengisi email, dan memulai checkout.
+2. Server membuat order pending dan memulai alur checkout Midtrans yang dipilih.
+3. Midtrans mengirim notifikasi pembayaran ke webhook.
+4. Server memverifikasi notifikasi sesuai dokumentasi resmi Midtrans, termasuk signature, referensi order, nominal, mata uang, dan status.
 5. Server memperbarui order secara idempotent.
-6. Sistem membuat entitlement.
-7. Email delivery mengirim receipt/instruksi download melalui provider yang akan dipilih.
+6. Setelah pembayaran berhasil, sistem membuat atau mengaitkan akun pelanggan berdasarkan email yang kepemilikannya diverifikasi, lalu membuat entitlement.
+7. Produk tampil pada **My Products**. Email digunakan untuk receipt, verifikasi, dan pemulihan akses; email bukan satu-satunya tempat penyimpanan akses.
 
 ### Pemesanan layanan
 1. Pengunjung memilih layanan.
@@ -112,12 +113,16 @@ Istilah “langsung berubah” berarti setelah admin menekan Publish dan server 
 ### Dukungan sukarela
 1. Pengunjung memilih nominal atau nominal yang disediakan.
 2. Server membuat order bertipe support.
-3. Pembayaran diverifikasi melalui webhook.
-4. Transaksi dicatat tanpa menganggapnya sebagai pembelian produk.
+3. Pembayaran diverifikasi melalui webhook Midtrans.
+4. Setelah pembayaran berhasil dan email diverifikasi, sistem membuat atau mengaitkan akun pelanggan.
+5. Transaksi dicatat sebagai dukungan, bukan pembelian produk; donasi tidak otomatis memberikan entitlement produk.
 
 ## 8. Batas arsitektur
 
-- Tidak ada customer account area pada tahap awal; gunakan guest checkout dan secure download token.
+- Tidak ada registrasi akun manual sebelum transaksi. Akun pelanggan dibuat otomatis setelah pembayaran produk atau dukungan berhasil dan kepemilikan email diverifikasi.
+- Akun pelanggan menyediakan halaman **My Products** untuk mengakses produk yang telah dibeli. Akses produk tidak hanya bergantung pada tautan email.
+- Akun dinonaktifkan setelah 24 bulan tanpa aktivitas akun yang memenuhi definisi aktivitas. Pengguna diberi pemberitahuan dan dapat memperpanjang masa aktif. Penonaktifan tidak menghapus riwayat transaksi atau hak akses produk.
+- Detail metode login pelanggan, jadwal pemberitahuan, dan kebijakan penghapusan data pribadi masih harus ditetapkan sebelum produksi.
 - Tidak ada general contact form.
 - Tidak ada upload video pada tahap awal kecuali kebutuhan dan biaya telah dievaluasi.
 - Tidak menyimpan nomor kartu atau data pembayaran sensitif; gunakan hosted checkout provider.
@@ -129,7 +134,8 @@ Istilah “langsung berubah” berarti setelah admin menekan Publish dan server 
 | Keputusan | Status |
 |---|---|
 | Domain dan hostname final | TBD |
-| Payment provider dan mata uang | TBD |
+| Payment provider | Midtrans dipilih; produk/API checkout dan konfigurasi metode pembayaran TBD |
+| Mata uang | TBD |
 | Email transactional provider | TBD |
 | Batas ukuran dan allowlist upload | TBD |
 | Harga/jenis layanan dan aturan deposit | Dikelola sebagai data; detail TBD |
@@ -145,5 +151,8 @@ Istilah “langsung berubah” berarti setelah admin menekan Publish dan server 
 - [ ] Admin dashboard dilindungi Cloudflare Access dan MFA aplikasi.
 - [ ] Pembayaran hanya dianggap sukses setelah webhook tervalidasi.
 - [ ] File gratis dan berbayar memakai jalur distribusi berbeda.
-- [ ] Tidak ada customer account atau contact form umum tanpa keputusan baru.
+- [ ] Akun pelanggan dibuat otomatis setelah pembayaran produk/dukungan berhasil dan email diverifikasi.
+- [ ] Pelanggan dapat mengakses produk yang dibeli melalui My Products.
+- [ ] Akun tidak aktif dinonaktifkan setelah 24 bulan dengan pemberitahuan dan opsi perpanjangan.
+- [ ] Tidak ada contact form umum.
 - [ ] Seluruh layanan eksternal dan biaya telah dicatat sebelum produksi.
