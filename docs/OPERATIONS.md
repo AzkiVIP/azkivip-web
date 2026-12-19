@@ -39,6 +39,16 @@ Admin memeriksa:
 
 Jangan mengubah order menjadi paid secara manual hanya berdasarkan screenshot atau klaim pelanggan. Jika perlu koreksi manual, verifikasi transaksi pada dashboard provider, catat alasan, actor, dan bukti referensi.
 
+### Customer account lifecycle
+
+- Akun pelanggan dibuat otomatis setelah pembayaran produk atau dukungan berhasil dan kepemilikan email diverifikasi.
+- Pantau kegagalan verifikasi email, pengaitan order ke akun, dan akses My Products.
+- Sistem menandai akun yang tidak memiliki aktivitas akun terautentikasi yang bermakna selama 24 bulan sebagai eligible untuk deactivation.
+- Sebelum deactivation, kirim pemberitahuan sesuai jadwal yang ditetapkan. Pengguna dapat memilih Keep My Account setelah autentikasi.
+- Deactivation mencabut sesi dan memblokir login normal; jangan menghapus order, transaksi, atau entitlement.
+- Untuk reaktivasi, verifikasi kembali kepemilikan email, aktifkan akun, dan catat peristiwa pada audit log.
+- Jangan menghapus atau menganonimkan data transaksi tanpa memeriksa kebijakan retensi dan kewajiban yang berlaku.
+
 ## 5. Service orders
 
 - Baca brief dan ruang lingkup.
