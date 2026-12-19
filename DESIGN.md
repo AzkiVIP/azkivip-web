@@ -174,7 +174,3 @@ Sebelum sebuah halaman dianggap siap secara visual, periksa:
 - [ ] Gambar telah dioptimalkan dan memiliki alternative text yang sesuai.
 - [ ] Desain menghindari pola generik yang disebutkan di atas.
 - [ ] Halaman telah diperiksa secara visual di browser pada ukuran viewport yang mewakili.
-
----
-
-Dokumen ini menetapkan arah visual. `ROADMAP.md` tetap menjadi acuan utama untuk tahapan implementasi dan progres teknis.

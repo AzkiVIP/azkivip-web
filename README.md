@@ -13,19 +13,17 @@ Situs ini dirancang untuk menampilkan karya kreatif AzkiVIP — terutama produks
 │   └── icons/        # Ikon SVG untuk brand dan antarmuka
 ├── AGENTS.md         # Instruksi untuk coding agent
 ├── DESIGN.md         # Arah visual dan aturan desain
-├── README.md         # Gambaran umum repositori
-└── ROADMAP.md        # Tahapan implementasi dan kriteria penerimaan
+└── README.md         # Gambaran umum repositori
 ```
 
 ## Dokumentasi proyek
 
 - [DESIGN.md](DESIGN.md) — arah brand, prinsip visual, warna, tipografi, layout, dan checklist penerimaan desain.
-- [ROADMAP.md](ROADMAP.md) — tahapan implementasi, cakupan, status, dan kriteria penerimaan teknis.
 - [AGENTS.md](AGENTS.md) — instruksi khusus repositori untuk coding agent.
 
 ## Arah teknis
 
-Roadmap saat ini menetapkan implementasi tanpa framework menggunakan HTML, CSS, dan Vanilla JavaScript. Pertahankan runtime dependencies seminimal mungkin kecuali pemilik proyek secara eksplisit menyetujui perubahan.
+Arah teknis awal proyek adalah implementasi tanpa framework menggunakan HTML, CSS, dan Vanilla JavaScript. Pertahankan runtime dependencies seminimal mungkin kecuali pemilik proyek secara eksplisit menyetujui perubahan.
 
 Saat ini repositori belum memiliki entry point situs atau aplikasi yang dapat dijalankan. Jangan menganggap perintah preview lokal, build, atau test sudah tersedia sebelum file implementasi ditambahkan.
 
