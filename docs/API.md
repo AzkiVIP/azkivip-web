@@ -57,7 +57,7 @@ Server wajib:
 - Menggunakan idempotency untuk mencegah order ganda.
 - Tidak mengungkap order hanya dengan nomor berurutan; status lookup perlu secret token atau mekanisme setara.
 
-Payment provider belum dipilih. Endpoint final dan signature verification harus mengikuti dokumentasi provider terpilih.
+Provider pembayaran yang dipilih adalah Midtrans. Endpoint target: `POST /webhooks/payments/midtrans`. Implementasi signature verification, status mapping, dan payload parsing wajib mengikuti dokumentasi resmi Midtrans yang berlaku; jangan mengasumsikan nama field atau algoritma di luar dokumentasi yang diverifikasi.
 
 ## 4. Payment webhook
 
@@ -77,7 +77,30 @@ Aturan wajib:
 
 Jangan menerima webhook hanya karena request berasal dari URL endpoint yang benar.
 
-## 5. Download endpoints
+## 5. Customer account endpoints
+
+| Method | Path | Fungsi |
+|---|---|---|
+| POST | `/customer-auth/verify-email` | Memverifikasi kepemilikan email menggunakan challenge sekali pakai |
+| POST | `/customer-auth/login/challenge` | Memulai proses login pelanggan |
+| POST | `/customer-auth/login/verify` | Memvalidasi challenge dan membuat sesi pelanggan |
+| POST | `/customer-auth/logout` | Mencabut sesi pelanggan |
+| GET | `/customer/me` | Profil/status akun pelanggan saat ini |
+| GET | `/customer/products` | Daftar entitlement produk milik akun |
+| POST | `/customer/account/keep-active` | Memperpanjang masa aktif akun setelah autentikasi |
+
+Aturan:
+- Akun dibuat otomatis setelah pembayaran produk atau dukungan berhasil; tidak ada public registration form sebagai prasyarat checkout.
+- Kepemilikan email harus diverifikasi sebelum akun dapat diakses atau order/entitlement dikaitkan ke akun yang sudah ada.
+- Jangan menggabungkan order ke akun hanya karena string email cocok jika kepemilikan email belum dibuktikan.
+- `/customer/products` hanya mengembalikan produk yang entitlement-nya terkait dengan akun yang sedang login dan masih valid.
+- Customer authentication/session terpisah dari admin authentication/MFA.
+- Metode login pelanggan dan detail challenge masih TBD; challenge wajib berumur pendek, sekali pakai, disimpan dalam bentuk hash, dibatasi percobaannya, dan dilindungi rate limit.
+- Akun eligible dinonaktifkan setelah 24 bulan tanpa aktivitas akun terautentikasi yang bermakna. Pengguna dapat memperpanjang masa aktif melalui endpoint Keep Active.
+- Sebelum deactivation, sistem mengirim pemberitahuan. Jadwal pemberitahuan ditetapkan sebelum production.
+- Deactivation mencabut sesi dan memblokir login normal, tetapi tidak menghapus order, transaksi, atau entitlement. Reaktivasi memerlukan verifikasi email.
+
+## 6. Download endpoints
 
 | Method | Path | Fungsi |
 |---|---|---|
@@ -94,7 +117,7 @@ Untuk file berbayar:
 - Batas penerbitan link tidak sama dengan batas transfer file: selama signed URL masih berlaku, pemegang URL dapat menggunakannya berulang kali. Jangan menjanjikan hitungan download yang presisi tanpa mekanisme delivery yang mengamati setiap request.
 - Jangan mencatat token atau signed URL pada analytics/log.
 
-## 6. Admin endpoints
+## 7. Admin endpoints
 
 | Method | Path | Fungsi |
 |---|---|---|
@@ -113,7 +136,7 @@ Untuk file berbayar:
 
 Endpoint ini adalah resource map awal, bukan daftar final. Terapkan authorization per action, bukan hanya karena user telah login.
 
-## 7. Upload
+## 8. Upload
 
 - Dashboard meminta upload intent dari server.
 - Server memeriksa admin session, jenis resource, ukuran maksimum, dan allowlist MIME.
@@ -123,19 +146,24 @@ Endpoint ini adalah resource map awal, bukan daftar final. Terapkan authorizatio
 - Admin harus menyetujui dan menghubungkan file ke konten sebelum publish.
 - Jangan percaya nama file atau Content-Type yang dikirim browser.
 
-## 8. Pagination dan caching
+## 9. Pagination dan caching
 
 - Gunakan cursor pagination untuk koleksi yang dapat berkembang.
 - Public published content dapat di-cache dengan TTL dan invalidasi setelah publish.
 - Admin/private response harus memakai `Cache-Control: no-store` kecuali desain cache privat telah ditinjau.
 - Jangan cache order, status pembayaran, signed URL, token, atau data pribadi pada shared cache.
 
-## 9. API acceptance tests
+## 10. API acceptance tests
 
 - [ ] Draft tidak muncul pada public endpoint.
 - [ ] Harga yang dimodifikasi di browser ditolak.
 - [ ] Webhook invalid/duplikat tidak membuat order paid ganda.
 - [ ] Browser redirect tanpa webhook tidak menghasilkan entitlement.
+- [ ] Midtrans webhook invalid/duplikat tidak mengaktifkan akun atau entitlement.
+- [ ] Akun pelanggan dibuat/di-link hanya setelah pembayaran berhasil dan kepemilikan email diverifikasi.
+- [ ] Customer hanya dapat melihat entitlement miliknya sendiri.
+- [ ] Akun yang melewati 24 bulan tanpa aktivitas dinonaktifkan sesuai kebijakan; Keep Active memperbarui aktivitas.
+- [ ] Deactivation mencabut sesi tanpa menghapus riwayat transaksi atau hak akses produk.
 - [ ] Download expired/revoked ditolak saat issue URL.
 - [ ] File gratis memberikan direct R2 URL dan tidak mem-proxy file.
 - [ ] Admin endpoint menolak request tanpa Access identity dan otorisasi yang valid.
