@@ -123,7 +123,8 @@ Implementasi minimal perlu:
 
 Target retensi backup operasional adalah **30 hari dan dapat dikonfigurasi**.
 
-- D1 Time Travel adalah mekanisme point-in-time recovery bawaan Cloudflare; retensi bergantung pada plan (lihat dokumentasi Cloudflare). Jangan menyamakan Time Travel dengan backup independen yang dapat dipindahkan.
+- D1 Time Travel menyediakan point-in-time recovery selama 7 hari pada Workers Free dan 30 hari pada Workers Paid menurut dokumentasi Cloudflare yang diperiksa pada Desember 2026. Jangan menyamakan Time Travel dengan backup independen yang dapat dipindahkan.
+- Jika target retensi 30 hari harus dipenuhi pada Workers Free, jadwalkan backup independen/export D1 ke R2; Time Travel Free saja tidak cukup.
 - Untuk backup yang independen, jadwalkan export/snapshot D1 ke R2 dan verifikasi restore secara berkala.
 - File R2 perlu strategi backup/versioning tersendiri; backup database tidak mencadangkan byte objek.
 - Backup harus mencatat checksum, timestamp, scope, status, dan hasil verifikasi.
@@ -146,7 +147,7 @@ Target retensi backup operasional adalah **30 hari dan dapat dikonfigurasi**.
 - Jangan mengedit schema produksi secara manual tanpa migration.
 - Simpan generated SQL dan schema source secara konsisten.
 
-## 9. Belum diputuskan
+Referensi D1 Time Travel: https://developers.cloudflare.com/d1/reference/time-travel/\n\n## 9. Belum diputuskan
 
 - Format ID final.
 - Zona waktu/format timestamp final.
