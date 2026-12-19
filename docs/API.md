@@ -87,10 +87,11 @@ Jangan menerima webhook hanya karena request berasal dari URL endpoint yang bena
 Untuk file gratis, halaman/API hanya boleh memberikan URL custom domain R2; transfer file tidak boleh diproxy melalui Worker.
 
 Untuk file berbayar:
-- Validasi token/entitlement, expiry, status order, revoke, dan download limit.
+- Validasi token/entitlement, expiry, status order, revoke, dan batas penerbitan link.
 - Buat signed GET URL R2 sementara menggunakan S3-compatible endpoint.
 - Signed URL R2 tidak kompatibel dengan custom domain R2.
 - Karena signed URL merupakan bearer token dan dapat dipakai ulang sampai expiry, gunakan expiry pendek yang wajar dan jangan mengklaim revocation instan atas URL yang sudah diterbitkan.
+- Batas penerbitan link tidak sama dengan batas transfer file: selama signed URL masih berlaku, pemegang URL dapat menggunakannya berulang kali. Jangan menjanjikan hitungan download yang presisi tanpa mekanisme delivery yang mengamati setiap request.
 - Jangan mencatat token atau signed URL pada analytics/log.
 
 ## 6. Admin endpoints
