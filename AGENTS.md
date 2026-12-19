@@ -1,25 +1,80 @@
 # Instruksi untuk Agen
 
-## Cakupan proyek
-- Repositori ini merupakan fondasi situs portofolio pribadi AzkiVIP.
-- Baca `README.md`, `DESIGN.md`, dan instruksi lain yang relevan sebelum melakukan perubahan struktural atau visual.
-- `DESIGN.md` menjadi acuan arah visual proyek.
-- Jangan menggambarkan AzkiVIP sebagai agensi atau perusahaan.
+## 1. Sumber kebenaran
 
-## Kondisi repositori saat ini
-- Pertahankan isi `assets/images/` dan `assets/icons/` kecuali tugas secara eksplisit meminta perubahan.
-- Direktori `components/` sebelumnya sengaja dihapus. Jangan menganggap file atau loader di dalamnya masih tersedia.
-- Saat ini belum ada entry point halaman, source aplikasi, package manifest, build script, maupun test suite. Periksa isi repositori sebelum menentukan perintah atau arsitektur.
+Sebelum perubahan struktural, baca README.md, DESIGN.md, dan dokumen terkait di docs/. README menjelaskan status proyek; DESIGN adalah acuan visual; docs menjelaskan spesifikasi target.
 
-## Batasan implementasi
-- Arah teknis awal proyek adalah implementasi tanpa framework menggunakan HTML, CSS, dan Vanilla JavaScript. Ikuti arah ini kecuali pemilik proyek secara eksplisit mengubahnya.
-- Minimalkan runtime dependencies. Jangan menambahkan framework atau library tanpa menjelaskan kebutuhan konkretnya.
-- Gunakan kembali komponen yang telah diunduh pemilik hanya jika komponen tersebut benar-benar tersedia di lingkungan kerja; pertahankan API dan styling-nya.
-- Pisahkan komposisi halaman dari styling komponen reusable. Jangan menimpa bagian internal komponen menggunakan CSS tingkat halaman.
-- Jangan menambahkan backend, commerce, pembayaran, akun, atau fitur hak akses unduhan kecuali diminta dan disetujui secara eksplisit.
+Dokumentasi menjelaskan target sistem. Jangan menyimpulkan fitur telah diimplementasikan hanya karena spesifikasinya sudah ada.
 
-## Desain dan kualitas
-- Ikuti `DESIGN.md`; periksa aset yang tersedia alih-alih menebak fungsi atau tujuan penggunaannya.
-- Prioritaskan komposisi responsif, aksesibilitas, performa gambar, dan dukungan reduced motion.
-- Jangan mengklaim verifikasi visual atau fungsional jika pemeriksaan browser atau pengujian yang relevan belum benar-benar dijalankan.
-- Pastikan path yang diubah dan perintah yang digunakan sesuai dengan kondisi repositori sebelum mendokumentasikan atau menjalankannya.
+## 2. Identitas dan scope
+
+- AzkiVIP adalah identitas kreator personal, bukan agensi/perusahaan.
+- Fokus utama: karya visual Minecraft dan visual storytelling.
+- Teknologi kreatif, mod, tool, aplikasi, produk digital, layanan, dan dukungan merupakan fokus pendukung.
+- Jangan menggeser situs menjadi template SaaS generik.
+- Tidak ada general contact form.
+- Tahap awal tidak memerlukan customer account; guest checkout menjadi dasar.
+- Jangan menambah fitur di luar scope tanpa kebutuhan dan persetujuan yang jelas.
+
+## 3. Status repository
+
+Repositori masih berupa fondasi dokumentasi/aset sampai source aplikasi benar-benar ditambahkan. Periksa isi aktual sebelum mengasumsikan entry point, package manager, scripts, framework, database schema, API, test suite, atau deployment configuration.
+
+Jangan mengklaim build, test, browser preview, atau deployment berhasil kecuali benar-benar dijalankan dan hasilnya diperiksa.
+
+## 4. Target architecture
+
+Dokumen target saat ini menggunakan:
+- React + TypeScript + Vite untuk frontend.
+- Cloudflare Workers + Hono untuk API/runtime.
+- Cloudflare D1 + Drizzle ORM untuk data.
+- Cloudflare R2 untuk object storage.
+- Cloudflare Access untuk membatasi dashboard admin.
+
+Ini adalah target yang terdokumentasi, bukan bukti dependency atau konfigurasi telah tersedia. Jika stack berubah, jelaskan trade-off dan perbarui dokumen terkait secara konsisten.
+
+## 5. Security dan business rules
+
+- Admin dashboard harus dibatasi Cloudflare Access dan otorisasi aplikasi.
+- MFA aplikasi wajib mendukung TOTP dan passkey/WebAuthn.
+- Tidak ada public admin registration.
+- Pembayaran hanya dianggap valid setelah webhook signature diverifikasi.
+- Redirect browser bukan bukti pembayaran.
+- File gratis yang disetujui disajikan langsung dari R2 custom domain; download tidak boleh melewati Worker.
+- File berbayar harus berada di private R2 dan hanya diberikan setelah entitlement valid.
+- R2 presigned URL menggunakan S3 endpoint dan tidak kompatibel dengan custom domain R2.
+- Signed URL adalah bearer token; expiry dan keterbatasan revoke harus dipahami.
+- Jangan menyimpan secret, token, atau signed URL pada source, frontend bundle, atau log.
+- Upload harus divalidasi berdasarkan allowlist, MIME, magic bytes, ukuran, dan approval.
+- Backup database dan backup file R2 merupakan dua hal berbeda.
+
+## 6. Data dan admin operations
+
+- Simpan uang sebagai integer minor units dan kode mata uang.
+- Ambil harga dari server/database, bukan dari client.
+- Webhook harus idempotent.
+- Draft tidak boleh bocor ke public API.
+- Publish harus memiliki revision/audit trail.
+- Jangan menghapus transaksi/audit record hanya untuk merapikan data.
+- Target backup operasional 30 hari dapat dikonfigurasi; jangan menyamakan ini dengan D1 Time Travel.
+- Provider pembayaran, email transaksional, domain, batas upload, dan aturan refund masih TBD.
+
+## 7. Design implementation
+
+- Ikuti DESIGN.md; periksa aset sebelum menetapkan fungsinya.
+- Prioritaskan karya, komposisi, hierarki, aksesibilitas, performa, dan responsive behavior.
+- Hindari purple gradients, glow berlebihan, glassmorphism generik, dan rounded UI berlebihan.
+- Jangan memaksakan warna biru atau dramatic lighting ke setiap karya.
+- Hormati keyboard navigation dan prefers-reduced-motion.
+- Jangan menimpa styling internal komponen dari tingkat halaman tanpa alasan jelas.
+
+## 8. Engineering quality
+
+- Validasi input di server.
+- Gunakan prepared statements/ORM parameterization.
+- Tambahkan tests untuk business rules dan security-sensitive flows.
+- Gunakan migration versioned untuk perubahan database.
+- Pisahkan environment local, staging, dan production.
+- Jangan menambahkan dependency tanpa kebutuhan konkret.
+- Perbarui dokumentasi saat behavior, schema, endpoint, atau deployment berubah.
+- Tandai keputusan belum pasti sebagai TBD; jangan mengarang provider, limit, URL, atau command.
