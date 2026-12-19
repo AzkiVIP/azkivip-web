@@ -36,7 +36,7 @@ Alur:
 
 **Batasan teknis R2:** presigned URL menggunakan endpoint S3 R2 dan tidak bekerja pada custom domain R2. Worker R2 binding tidak dapat menghasilkan presigned URL secara langsung; implementasi harus menggunakan signer S3-compatible seperti AWS SDK atau aws4fetch dengan R2 credentials.
 
-Signed URL adalah bearer token dan dapat digunakan ulang sampai expiry. Karena itu:
+Signed URL adalah bearer token dan dapat digunakan ulang sampai expiry. Sistem dapat membatasi berapa kali link diterbitkan, tetapi tidak dapat menjamin batas jumlah transfer file setelah signed URL diberikan langsung ke browser. Karena itu:
 - Gunakan expiry sesingkat yang masih layak untuk ukuran file dan koneksi pengguna.
 - Jangan mengklaim revoke instan terhadap signed URL yang sudah diterbitkan.
 - Revoke entitlement mencegah penerbitan link baru, tetapi link lama dapat tetap valid sampai expiry.
