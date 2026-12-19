@@ -26,11 +26,11 @@ Hanya file yang memang boleh diakses publik yang dapat berada pada domain/bucket
 File berbayar harus disimpan dalam bucket privat, tanpa public custom domain.
 
 Alur:
-1. Pelanggan menyelesaikan hosted checkout.
-2. Backend memverifikasi webhook pembayaran.
-3. Backend membuat order paid dan entitlement.
-4. Pelanggan meminta link download dengan token acak berumur terbatas.
-5. Worker memvalidasi token hash, expiry, entitlement, order status, revoke state, dan batas issuance/download.
+1. Pelanggan menyelesaikan checkout Midtrans.
+2. Backend memverifikasi notifikasi/webhook Midtrans.
+3. Backend membuat order paid, membuat atau mengaitkan akun pelanggan setelah kepemilikan email diverifikasi, lalu membuat entitlement.
+4. Produk muncul pada halaman **My Products** milik pelanggan.
+5. Saat pelanggan memilih download, Worker memvalidasi sesi akun, ownership entitlement, expiry, order status, revoke state, dan batas issuance/download.
 6. Worker membuat signed GET URL menggunakan S3-compatible endpoint R2.
 7. Browser diarahkan ke signed URL dan mengambil file langsung dari R2.
 
@@ -91,6 +91,7 @@ Referensi:
 - [ ] Hanya file approved/published yang public.
 - [ ] Cache dan versioned object key telah diuji.
 - [ ] Paid file berada di private bucket.
-- [ ] Signed URL hanya dibuat setelah entitlement valid.
+- [ ] Produk berbayar tampil di My Products hanya untuk akun yang memiliki entitlement valid.
+- [ ] Signed URL hanya dibuat setelah sesi pelanggan dan ownership entitlement valid.
 - [ ] Signed URL expiry, reuse, dan revoke limitation telah diuji/didokumentasikan.
 - [ ] Tidak ada paid/private object yang dapat diambil melalui public custom domain.
