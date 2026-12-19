@@ -10,7 +10,8 @@
 - Uang disimpan sebagai integer minor units, bukan floating point. Simpan kode mata uang ISO 4217.
 - Simpan status sebagai enum/string terbatas yang divalidasi di aplikasi.
 - Jangan simpan data kartu pembayaran.
-- Jangan simpan password customer karena tidak ada customer account pada tahap awal.
+- Akun pelanggan dibuat otomatis setelah pembayaran produk atau dukungan berhasil dan kepemilikan email diverifikasi.
+- Jangan menyimpan data autentikasi pelanggan sebelum metode login dipilih; secret/credential harus mengikuti desain keamanan metode tersebut.
 - Simpan hanya data pribadi yang diperlukan untuk order, receipt, dan delivery.
 - Semua perubahan penting harus memiliki audit trail.
 
@@ -54,7 +55,7 @@ Harga dan ketersediaan harus divalidasi ulang di server saat order dibuat. Janga
 
 | Tabel | Fungsi | Field utama |
 |---|---|---|
-| `orders` | Order produk, layanan, atau support | id, order_number, type, customer_email, status, currency, total_minor |
+| `orders` | Order produk, layanan, atau support | id, order_number, type, customer_account_id (nullable saat awal), customer_email, status, currency, total_minor |
 | `order_items` | Snapshot item dan harga | id, order_id, item_type, item_id, title_snapshot, quantity, unit_price_minor, metadata_json |
 | `payment_transactions` | Referensi transaksi provider | id, order_id, provider, provider_reference, status, amount_minor, currency |
 | `payment_events` | Webhook event untuk idempotency | id, provider, provider_event_id, payload_digest, processed_at |
@@ -65,9 +66,27 @@ Order type: `product`, `service`, `support`. Order status minimal: `pending`, `p
 
 Token download disimpan dalam bentuk hash. Token mentah hanya ditampilkan/dikirim satu kali. Jangan mencatat token atau signed URL di log.
 
+### Customer accounts dan access lifecycle
+
+| Tabel | Fungsi | Field utama |
+|---|---|---|
+| `customer_accounts` | Akun pelanggan otomatis | id, email_normalized, email_verified_at, status, last_activity_at, deactivated_at, created_at, updated_at |
+| `customer_auth_challenges` | Tantangan verifikasi/login berumur pendek | id, customer_account_id/email, challenge_hash, purpose, expires_at, consumed_at, attempt_count, created_at |
+| `customer_sessions` | Sesi pelanggan | id, customer_account_id, session_token_hash, expires_at, revoked_at, last_seen_at, created_at |
+
+Aturan:
+- Satu alamat email terverifikasi mengarah ke satu akun pelanggan; normalisasi email harus konsisten dan tidak boleh menggabungkan akun hanya berdasarkan email yang belum diverifikasi.
+- Setelah pembayaran produk atau support berhasil, sistem membuat akun atau mengaitkan order ke akun yang emailnya telah diverifikasi. Jika email belum diverifikasi, akun/claim dapat berada pada status pending dan entitlement tidak boleh ditampilkan kepada sesi yang belum membuktikan kepemilikan email.
+- Pembelian produk menghubungkan entitlement ke akun pelanggan agar produk tampil pada My Products. Order support dapat membuat akun tetapi tidak membuat entitlement produk.
+- `last_activity_at` diperbarui pada aktivitas akun yang terautentikasi dan bermakna, seperti login berhasil atau tindakan eksplisit Keep My Account. Page view publik dan email terkirim bukan aktivitas akun.
+- Setelah 24 bulan sejak `last_activity_at`, akun menjadi eligible untuk dinonaktifkan. Kirim pemberitahuan sebelum penonaktifan; lead time dan frekuensi pengingat ditetapkan sebelum produksi.
+- Pengguna dapat memperpanjang masa aktif melalui tindakan terautentikasi; tindakan ini memperbarui `last_activity_at`.
+- Penonaktifan mencabut sesi aktif dan memblokir login normal, tetapi tidak menghapus order, payment records, entitlement, atau hak akses produk. Reaktivasi memerlukan verifikasi email.
+- Retensi/penghapusan data pribadi di luar status akun mengikuti kebijakan legal dan retensi transaksi yang ditetapkan terpisah.
+
 ### Admin identity dan MFA
 
-Identitas utama admin berasal dari Cloudflare Access; aplikasi tetap menyimpan status enrollment faktor MFA dan credential WebAuthn yang dibutuhkan.
+Identitas utama admin berasal dari Cloudflare Access; aplikasi tetap menyimpan status enrollment faktor MFA dan credential WebAuthn yang dibutuhkan. Customer accounts terpisah dari identitas dan kebijakan MFA admin.
 
 | Tabel | Fungsi | Field utama |
 |---|---|---|
@@ -155,3 +174,6 @@ Referensi D1 Time Travel: https://developers.cloudflare.com/d1/reference/time-tr
 - Kebijakan refund dan entitlement revoke.
 - Batas unduhan per order.
 - Apakah satu produk dapat memiliki beberapa file/versi.
+- Metode autentikasi pelanggan (password, email OTP, passkey, atau kombinasi) dan masa berlaku sesi.
+- Jadwal notifikasi sebelum deactivation dan periode reaktivasi.
+- Kebijakan retensi/penghapusan data pribadi pelanggan.
