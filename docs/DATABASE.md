@@ -65,6 +65,17 @@ Order type: `product`, `service`, `support`. Order status minimal: `pending`, `p
 
 Token download disimpan dalam bentuk hash. Token mentah hanya ditampilkan/dikirim satu kali. Jangan mencatat token atau signed URL di log.
 
+### Admin identity dan MFA
+
+Identitas utama admin berasal dari Cloudflare Access; aplikasi tetap menyimpan status enrollment faktor MFA dan credential WebAuthn yang dibutuhkan.
+
+| Tabel | Fungsi | Field utama |
+|---|---|---|
+| `admin_mfa_factors` | Faktor MFA admin | id, admin_subject, factor_type, secret_ciphertext, credential_id, public_key, sign_count, enabled_at, last_used_at |
+| `admin_recovery_codes` | Recovery code sekali pakai | id, admin_subject, code_hash, used_at, created_at |
+
+Satu admin dapat memiliki beberapa passkey. TOTP secret wajib dienkripsi menggunakan key dari secret binding; recovery code hanya disimpan sebagai hash. Credential WebAuthn menyimpan public key dan metadata credential, bukan private key.
+
 ### Operasional
 
 | Tabel | Fungsi | Field utama |
