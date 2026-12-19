@@ -1,25 +1,25 @@
-# Agent Instructions
+# Instruksi untuk Agen
 
-## Project scope
-- This repository is the foundation for the AzkiVIP personal portfolio website.
-- Read `README.md`, `ROADMAP.md`, and `DESIGN.md` before making structural or visual changes.
-- `ROADMAP.md` owns implementation stages and progress; `DESIGN.md` owns visual direction.
-- Do not present AzkiVIP as an agency or company.
+## Cakupan proyek
+- Repositori ini merupakan fondasi situs portofolio pribadi AzkiVIP.
+- Baca `README.md`, `ROADMAP.md`, dan `DESIGN.md` sebelum melakukan perubahan struktural atau visual.
+- `ROADMAP.md` menjadi acuan tahapan implementasi dan progres; `DESIGN.md` menjadi acuan arah visual.
+- Jangan menggambarkan AzkiVIP sebagai agensi atau perusahaan.
 
-## Current repository state
-- Keep existing `assets/images/` and `assets/icons/` intact unless the task explicitly changes them.
-- The former `components/` directory was intentionally removed; do not assume its files or loader exist here.
-- There is currently no page entry point, application source, package manifest, build script, or test suite. Inspect the repository before choosing commands or architecture.
+## Kondisi repositori saat ini
+- Pertahankan isi `assets/images/` dan `assets/icons/` kecuali tugas secara eksplisit meminta perubahan.
+- Direktori `components/` sebelumnya sengaja dihapus. Jangan menganggap file atau loader di dalamnya masih tersedia.
+- Saat ini belum ada entry point halaman, source aplikasi, package manifest, build script, maupun test suite. Periksa isi repositori sebelum menentukan perintah atau arsitektur.
 
-## Implementation constraints
-- Follow the framework-free HTML, CSS, and Vanilla JavaScript direction in `ROADMAP.md` unless the owner explicitly changes it.
-- Keep runtime dependencies minimal; do not add a framework or library without explaining the concrete need.
-- Reuse the owner's downloaded components only when they are actually present in the working environment; preserve their APIs and styles.
-- Keep page composition separate from reusable component styling. Do not override component internals with page-level CSS.
-- Do not add backend, commerce, payment, account, or download-entitlement behavior unless the relevant roadmap scope is approved.
+## Batasan implementasi
+- Ikuti arah implementasi tanpa framework menggunakan HTML, CSS, dan Vanilla JavaScript sesuai `ROADMAP.md`, kecuali pemilik proyek secara eksplisit mengubahnya.
+- Minimalkan runtime dependencies. Jangan menambahkan framework atau library tanpa menjelaskan kebutuhan konkretnya.
+- Gunakan kembali komponen yang telah diunduh pemilik hanya jika komponen tersebut benar-benar tersedia di lingkungan kerja; pertahankan API dan styling-nya.
+- Pisahkan komposisi halaman dari styling komponen reusable. Jangan menimpa bagian internal komponen menggunakan CSS tingkat halaman.
+- Jangan menambahkan backend, commerce, pembayaran, akun, atau fitur hak akses unduhan kecuali cakupan terkait telah disetujui dalam roadmap.
 
-## Design and quality
-- Follow `DESIGN.md`; inspect existing assets instead of guessing their intended role.
-- Prioritize responsive composition, accessibility, image performance, and reduced-motion support.
-- Do not claim visual or functional verification unless the relevant browser checks or tests were actually run.
-- Verify changed paths and commands against the repository before documenting or invoking them.
+## Desain dan kualitas
+- Ikuti `DESIGN.md`; periksa aset yang tersedia alih-alih menebak fungsi atau tujuan penggunaannya.
+- Prioritaskan komposisi responsif, aksesibilitas, performa gambar, dan dukungan reduced motion.
+- Jangan mengklaim verifikasi visual atau fungsional jika pemeriksaan browser atau pengujian yang relevan belum benar-benar dijalankan.
+- Pastikan path yang diubah dan perintah yang digunakan sesuai dengan kondisi repositori sebelum mendokumentasikan atau menjalankannya.

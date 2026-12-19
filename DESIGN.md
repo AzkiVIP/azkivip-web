@@ -1,180 +1,180 @@
-# Design Direction — AzkiVIP Web
+# Arah Desain — AzkiVIP Web
 
-## 1. Product and brand
+## 1. Produk dan brand
 
-AzkiVIP Web is the personal portfolio and digital home of **AzkiVIP**, a creator identity — not an agency or company website.
+AzkiVIP Web adalah portofolio pribadi sekaligus ruang digital milik **AzkiVIP**, yaitu identitas kreator — bukan situs agensi atau perusahaan.
 
-The site should communicate:
-- **Primary craft:** Minecraft visual production, including renders, thumbnails, cinematic artwork, illustrations, and posters.
-- **Supporting craft:** creative technology such as Blender tools, Minecraft mods, utilities, and creative web applications.
-- **Personality:** professional, creative, meticulous, skilled, innovative, approachable, and quality-first.
+Situs ini harus menunjukkan:
+- **Fokus utama:** produksi visual Minecraft, termasuk render, thumbnail, karya sinematik, ilustrasi, dan poster.
+- **Fokus pendukung:** teknologi kreatif seperti tool Blender, mod Minecraft, utilitas, dan aplikasi web kreatif.
+- **Karakter:** profesional, kreatif, teliti, terampil, inovatif, mudah didekati, dan mengutamakan kualitas.
 
 **Brand line:** “Crafted to Stand Out.”
 
-The experience should make the work itself the strongest proof of skill. Avoid presenting the site as a generic software startup or a multi-service agency.
+Karya itu sendiri harus menjadi bukti kemampuan yang paling kuat. Hindari kesan seperti startup software generik atau agensi dengan banyak layanan.
 
-## 2. Design concept
+## 2. Konsep desain
 
-**Direction: Cinematic creative portfolio with a restrained digital-editorial interface.**
+**Arah: Portofolio kreatif sinematik dengan antarmuka digital-editorial yang terkontrol.**
 
-Use a confident, art-directed layout that gives featured work room to breathe. The interface should feel considered and crafted, while artwork can carry more expressive color, lighting, and atmosphere.
+Gunakan layout yang percaya diri dan diarahkan secara artistik (*art-directed*), serta berikan ruang yang cukup untuk karya unggulan. Antarmuka harus terasa matang dan dirancang dengan cermat, sementara karya visual dapat menggunakan warna, pencahayaan, dan atmosfer yang lebih ekspresif.
 
-The visual language is:
-- Creative, cinematic, elegant, and awe-inspiring.
-- Dark and minimal as the interface foundation.
-- Strong composition, deliberate hierarchy, and purposeful negative space.
-- Distinctive typography and controlled asymmetry where it improves storytelling.
-- Refined details rather than decorative effects.
+Bahasa visual:
+- Kreatif, sinematik, elegan, dan mengesankan.
+- Fondasi antarmuka yang gelap dan minimal.
+- Komposisi kuat, hierarki yang terarah, dan ruang kosong yang digunakan dengan sengaja.
+- Tipografi khas serta asimetri terkontrol jika membantu penyampaian cerita.
+- Detail yang matang, bukan efek dekoratif.
 
-Do not make every section dramatic. Let quiet sections create contrast with the featured artwork.
+Jangan membuat setiap bagian terasa dramatis. Bagian yang lebih tenang diperlukan sebagai kontras terhadap karya visual unggulan.
 
-## 3. Visual principles
+## 3. Prinsip visual
 
-1. **Work first.** Give renders and projects enough space to be understood. Do not bury them beneath oversized UI chrome.
-2. **Hierarchy before decoration.** Solve layout, typography, spacing, and contrast before adding gradients, shadows, or motion.
-3. **One coherent system.** Reuse the same spacing, type, color, border, and interaction rules across pages.
-4. **Intentional variation.** Sections may use different compositions, but must still feel like one brand.
-5. **Restraint.** Avoid glow, blur, gradients, and animation unless they communicate depth, focus, or state.
-6. **Responsive by design.** Re-compose content for narrow screens; do not merely shrink desktop layouts.
-7. **Performance is part of craft.** Prioritize fast loading, optimized images, and lightweight interactions.
+1. **Utamakan karya.** Berikan ruang yang cukup agar render dan proyek dapat dilihat serta dipahami. Jangan menenggelamkannya di balik elemen UI yang terlalu besar.
+2. **Hierarki sebelum dekorasi.** Selesaikan layout, tipografi, spacing, dan kontras sebelum menambahkan gradient, shadow, atau motion.
+3. **Satu sistem yang konsisten.** Gunakan kembali aturan spacing, tipografi, warna, border, dan interaksi yang sama di seluruh halaman.
+4. **Variasi yang disengaja.** Setiap bagian boleh memiliki komposisi berbeda, tetapi keseluruhannya harus tetap terasa sebagai satu brand.
+5. **Tidak berlebihan.** Hindari glow, blur, gradient, dan animasi kecuali memang membantu menunjukkan kedalaman, fokus, atau state.
+6. **Responsif sejak awal.** Susun ulang konten untuk layar sempit; jangan hanya mengecilkan layout desktop.
+7. **Performa adalah bagian dari kualitas.** Prioritaskan loading yang cepat, gambar yang dioptimalkan, dan interaksi yang ringan.
 
-## 4. Color system
+## 4. Sistem warna
 
-Use these brand tokens as the starting point:
+Gunakan token brand berikut sebagai titik awal:
 
-| Token | Hex | Use |
+| Token | Hex | Penggunaan |
 |---|---|---|
-| Primary accent | `#3B82F6` | Main interactive accent and selected emphasis |
-| Secondary accent | `#60A5FA` | Hover, subtle emphasis, supporting accent |
-| Background | `#08090B` | Main page background |
-| Surface | `#141518` | Cards, navigation surfaces, panels |
-| Surface raised | `#1C1D21` | Raised elements and hover surfaces |
-| Surface elevated hover | `#25272D` | Stronger hover/active surface |
-| Text | `#F8FAFC` | Primary text |
-| Muted text | `#94A3B8` | Secondary text and metadata |
-| Border | `#27282C` | Default separators and outlines |
-| Strong border | `#353840` | Emphasized boundaries |
-| Success | `#22C55E` | Success feedback |
-| Warning | `#F59E0B` | Warning feedback |
-| Error | `#EF4444` | Error feedback |
+| Primary accent | `#3B82F6` | Aksen interaktif utama dan penekanan terpilih |
+| Secondary accent | `#60A5FA` | Hover, penekanan ringan, dan aksen pendukung |
+| Background | `#08090B` | Background utama halaman |
+| Surface | `#141518` | Card, permukaan navigasi, dan panel |
+| Surface raised | `#1C1D21` | Elemen yang ditinggikan dan permukaan hover |
+| Surface elevated hover | `#25272D` | Permukaan hover/active yang lebih kuat |
+| Text | `#F8FAFC` | Teks utama |
+| Muted text | `#94A3B8` | Teks sekunder dan metadata |
+| Border | `#27282C` | Pemisah dan outline standar |
+| Strong border | `#353840` | Batas elemen yang perlu lebih terlihat |
+| Success | `#22C55E` | Feedback keberhasilan |
+| Warning | `#F59E0B` | Feedback peringatan |
+| Error | `#EF4444` | Feedback kesalahan |
 
-### Color rules
+### Aturan warna
 
-- Keep the interface mostly neutral; blue is an accent, not a background treatment for every section.
-- Do not force blue lighting, blue overlays, or blue gradients onto portfolio artwork.
-- Preserve the original color grading and intent of each artwork.
-- Use semantic status colors only for actual status feedback.
-- Maintain readable contrast for text, controls, borders, and focus indicators.
-- Do not introduce purple as a secondary brand accent.
+- Pertahankan antarmuka yang sebagian besar netral; biru adalah aksen, bukan treatment background untuk setiap bagian.
+- Jangan memaksakan pencahayaan biru, overlay biru, atau gradient biru pada karya portofolio.
+- Pertahankan color grading dan tujuan visual asli dari setiap karya.
+- Gunakan warna status semantik hanya untuk feedback status yang benar-benar ada.
+- Pastikan kontras teks, kontrol, border, dan indikator fokus tetap mudah dibaca.
+- Jangan menggunakan ungu sebagai aksen brand sekunder.
 
-## 5. Typography
+## 5. Tipografi
 
-- **Headings and display:** Space Grotesk.
-- **Body, controls, and supporting text:** Inter.
-- Use a clear scale with a small number of deliberate sizes and weights.
-- Headlines may be large, but avoid oversized text that competes with the featured artwork.
-- Body copy should remain comfortable to read, with restrained line lengths.
-- Use sentence case for interface labels and actions.
-- Avoid using multiple unrelated font families or decorative type treatments.
+- **Heading dan display:** Space Grotesk.
+- **Body, kontrol, dan teks pendukung:** Inter.
+- Gunakan skala tipografi yang jelas dengan jumlah ukuran dan weight yang terukur.
+- Headline boleh berukuran besar, tetapi jangan sampai bersaing dengan karya visual unggulan.
+- Teks body harus nyaman dibaca dengan panjang baris yang terkendali.
+- Gunakan sentence case untuk label dan aksi antarmuka.
+- Hindari penggunaan banyak font family yang tidak saling berkaitan atau treatment tipografi dekoratif.
 
-If the preferred font files are not available locally, use sensible sans-serif fallbacks and preserve the intended hierarchy. Do not add a font dependency without checking the project constraints first.
+Jika file font pilihan tidak tersedia secara lokal, gunakan fallback sans-serif yang sesuai dan pertahankan hierarki yang dimaksud. Jangan menambahkan dependency font sebelum memeriksa batasan proyek.
 
-## 6. Layout and composition
+## 6. Layout dan komposisi
 
-- Use a consistent content container and spacing scale across pages.
-- Let featured visual work use larger, editorial compositions where appropriate.
-- Prefer asymmetric layouts when they create a clear focal point; do not make asymmetry a gimmick.
-- Use grids for collections of works and projects, with card proportions chosen for the content.
-- Keep section transitions clear through spacing, alignment, subtle separators, or background changes.
-- Avoid repetitive rows of identical cards when a more suitable gallery or featured layout exists.
-- Keep navigation clear and secondary to the content.
+- Gunakan container konten dan skala spacing yang konsisten di seluruh halaman.
+- Karya visual unggulan dapat menggunakan komposisi editorial yang lebih besar jika sesuai.
+- Gunakan layout asimetris ketika dapat menciptakan focal point yang jelas; jangan menjadikan asimetri sekadar gimmick.
+- Gunakan grid untuk koleksi karya dan proyek, dengan proporsi card yang sesuai konten.
+- Buat transisi antarbagian tetap jelas melalui spacing, alignment, separator yang halus, atau perubahan background.
+- Hindari deretan card identik yang berulang jika terdapat format galeri atau layout unggulan yang lebih sesuai.
+- Pastikan navigasi mudah dipahami dan tetap menjadi elemen sekunder dibandingkan konten.
 
-### Responsive behavior
+### Perilaku responsif
 
-- Desktop: use the available width for strong composition and larger artwork.
-- Tablet: reduce columns and adjust text/artwork balance before elements become cramped.
-- Mobile: prioritize readable content, touch-friendly controls, and artwork that remains legible; stack or recompose layouts intentionally.
-- Prevent horizontal overflow at all supported widths.
-- Respect reduced-motion preferences.
+- **Desktop:** manfaatkan lebar layar untuk komposisi yang kuat dan karya visual berukuran lebih besar.
+- **Tablet:** kurangi jumlah kolom dan sesuaikan keseimbangan teks/karya sebelum elemen terasa sesak.
+- **Mobile:** prioritaskan konten yang mudah dibaca, kontrol yang nyaman disentuh, dan karya visual yang tetap jelas; susun ulang layout secara sengaja.
+- Cegah horizontal overflow pada seluruh ukuran layar yang didukung.
+- Hormati preferensi reduced motion.
 
-Exact breakpoints and spacing values should be established when the implementation is created; do not invent a complex token scale prematurely.
+Breakpoint dan nilai spacing yang pasti ditentukan saat implementasi dibuat. Jangan menciptakan skala token yang kompleks terlalu dini.
 
-## 7. Content and information architecture
+## 7. Konten dan arsitektur informasi
 
-The website is a creator portfolio. Keep the main experience focused on:
+Situs ini adalah portofolio kreator. Fokus pengalaman utama pada:
 
-- **Home:** a concise introduction, selected work, creative focus, featured projects, about, and a clear contact action.
-- **Works:** visual portfolio entries, especially Minecraft renders and other creative output.
-- **Projects:** tools, mods, applications, and technical experiments.
-- **Support:** a clear way to support the creator, separate from product orders or customer service.
-- **Links:** a useful destination for external profiles and platforms; it does not need to be a primary navigation item.
+- **Home:** pengenalan singkat, karya pilihan, fokus kreatif, proyek unggulan, tentang kreator, dan aksi kontak yang jelas.
+- **Works:** entri portofolio visual, terutama render Minecraft dan karya kreatif lainnya.
+- **Projects:** tool, mod, aplikasi, dan eksperimen teknis.
+- **Support:** cara yang jelas untuk mendukung kreator, terpisah dari pemesanan produk atau layanan pelanggan.
+- **Links:** tujuan yang berguna untuk profil dan platform eksternal; tidak harus menjadi item navigasi utama.
 
-Do not imply that unfinished features, products, services, or integrations are already available. Use real work where possible and clearly distinguish placeholders from published content.
+Jangan memberi kesan bahwa fitur, produk, layanan, atau integrasi yang belum selesai sudah tersedia. Gunakan karya nyata jika memungkinkan dan bedakan placeholder dari konten yang telah dipublikasikan.
 
-## 8. Components and interaction style
+## 8. Komponen dan gaya interaksi
 
-- Use the repository's reusable components when they are available in the working environment; do not recreate an existing component just to bypass its API.
-- Treat component styles as the source of truth for component appearance. Page styles should control composition and layout, not silently replace the component's visual design.
-- Keep variants explicit and owned by the component that defines them.
-- Interactive elements need visible hover, focus, active, disabled, and loading states where applicable.
-- Use semantic HTML and keyboard-accessible controls.
-- Make navigation and calls to action visually clear without turning every link into a prominent button.
-- Avoid excessive corner rounding; use radii consistently and purposefully.
-- Avoid glassmorphism as a default surface treatment.
+- Gunakan komponen reusable dari repositori jika tersedia di lingkungan kerja; jangan membuat ulang komponen yang sudah ada hanya untuk menghindari API-nya.
+- Jadikan styling komponen sebagai acuan utama tampilan komponen. Styling halaman seharusnya mengatur komposisi dan layout, bukan diam-diam mengganti desain visual komponen.
+- Definisikan variant secara eksplisit dan kelola pada komponen yang memilikinya.
+- Elemen interaktif memerlukan state hover, focus, active, disabled, dan loading yang terlihat jika relevan.
+- Gunakan semantic HTML dan kontrol yang dapat diakses melalui keyboard.
+- Buat navigasi dan call to action mudah dikenali tanpa mengubah setiap link menjadi tombol yang terlalu menonjol.
+- Hindari corner rounding berlebihan; gunakan radius secara konsisten dan dengan tujuan yang jelas.
+- Jangan menjadikan glassmorphism sebagai treatment permukaan default.
 
-The component collection previously stored in this repository has been removed at the owner's request. Its local downloaded copy may be used only when it is available in the current development environment; do not assume it exists in this repository.
+Kumpulan komponen yang sebelumnya tersimpan di repositori ini telah dihapus atas permintaan pemilik. Salinan lokal yang telah diunduh hanya boleh digunakan jika tersedia di lingkungan pengembangan saat ini; jangan menganggapnya masih ada di repositori.
 
-## 9. Motion and effects
+## 9. Motion dan efek
 
-- Motion should clarify hierarchy, state changes, or transitions — not decorate every element.
-- Prefer short, subtle transitions for controls and small interface changes.
-- Reserve larger cinematic motion for a specific storytelling moment.
-- Avoid scroll hijacking, constant looping animations, parallax-heavy layouts, and motion that delays access to content.
-- Support `prefers-reduced-motion`.
-- Do not use glow or blur to compensate for weak contrast or hierarchy.
+- Motion harus membantu menjelaskan hierarki, perubahan state, atau transisi — bukan sekadar dekorasi setiap elemen.
+- Utamakan transisi singkat dan halus untuk kontrol serta perubahan kecil pada antarmuka.
+- Simpan motion sinematik yang lebih besar untuk momen storytelling tertentu.
+- Hindari scroll hijacking, animasi looping terus-menerus, parallax yang berlebihan, dan motion yang menunda akses ke konten.
+- Dukung `prefers-reduced-motion`.
+- Jangan menggunakan glow atau blur untuk menutupi kontras atau hierarki yang lemah.
 
-## 10. Asset direction
+## 10. Arah aset
 
-Existing assets are stored in:
+Aset yang tersedia tersimpan di:
 - `assets/images/`
 - `assets/icons/`
 
-Inspect each asset before assigning it a role. Filenames are hints, not proof of intended usage.
+Periksa setiap aset sebelum menentukan perannya. Nama file hanyalah petunjuk, bukan bukti tujuan penggunaannya.
 
-Asset rules:
-- Prefer original creator artwork over stock imagery or generic illustrations.
-- Preserve image aspect ratio and avoid destructive cropping.
-- Use appropriately sized, compressed formats for the web.
-- Provide meaningful alternative text for informative images; use empty alt text for purely decorative images.
-- Use existing SVG icons when they fit; do not redraw an existing brand mark.
-- The crown is the primary brand symbol. The creator's Minecraft character can support recognition, but should not replace the work as the main focus.
+Aturan aset:
+- Utamakan karya asli kreator dibandingkan stock image atau ilustrasi generik.
+- Pertahankan aspect ratio gambar dan hindari cropping yang merusak komposisi.
+- Gunakan format gambar web dengan ukuran yang sesuai dan telah dikompresi.
+- Berikan alternative text yang bermakna untuk gambar informatif; gunakan alt text kosong untuk gambar dekoratif murni.
+- Gunakan ikon SVG yang tersedia jika sesuai; jangan menggambar ulang brand mark yang sudah ada.
+- Crown adalah simbol utama brand. Karakter Minecraft milik kreator dapat membantu pengenalan identitas, tetapi tidak boleh menggantikan karya sebagai fokus utama.
 
-## 11. Avoid
+## 11. Hal yang harus dihindari
 
-- Generic SaaS or agency templates.
-- Purple gradients and generic blue-purple glow.
-- Glass cards everywhere, excessive blur, and excessive rounded corners.
-- Decorative blobs, random floating shapes, and meaningless icon grids.
-- Overloaded sections, dense card walls, and repeated identical layouts.
-- Unnecessary animation or heavy visual effects.
-- Forcing one color grade or lighting style onto every artwork.
-- Making the site look like a company or agency rather than an individual creator's portfolio.
+- Template SaaS atau agensi generik.
+- Gradient ungu dan glow biru-ungu generik.
+- Glass card di mana-mana, blur berlebihan, dan corner rounding berlebihan.
+- Decorative blob, bentuk mengambang acak, dan grid ikon tanpa makna.
+- Bagian yang terlalu padat, kumpulan card berlebihan, dan layout identik yang berulang.
+- Animasi yang tidak diperlukan atau efek visual yang berat.
+- Memaksakan satu color grading atau gaya pencahayaan pada semua karya.
+- Membuat situs terlihat seperti perusahaan atau agensi, bukan portofolio kreator individu.
 
-## 12. Design acceptance checklist
+## 12. Checklist penerimaan desain
 
-Before considering a page visually ready, verify:
+Sebelum sebuah halaman dianggap siap secara visual, periksa:
 
-- [ ] The page clearly represents a personal creator portfolio.
-- [ ] The visual hierarchy makes the work easy to discover and view.
-- [ ] The palette, typography, spacing, and surfaces are consistent.
-- [ ] Blue is used as a controlled accent, not forced onto every visual.
-- [ ] Components retain their own styles and documented variants.
-- [ ] Desktop, tablet, and mobile layouts are intentionally composed.
-- [ ] Keyboard focus, contrast, and reduced-motion behavior are considered.
-- [ ] Images are optimized and have appropriate alternative text.
-- [ ] The design avoids the listed generic patterns.
-- [ ] The page has been visually checked in a browser at representative viewport sizes.
+- [ ] Halaman dengan jelas merepresentasikan portofolio kreator pribadi.
+- [ ] Hierarki visual memudahkan pengunjung menemukan dan melihat karya.
+- [ ] Palet warna, tipografi, spacing, dan surface konsisten.
+- [ ] Biru digunakan sebagai aksen yang terkontrol, bukan dipaksakan ke setiap visual.
+- [ ] Komponen mempertahankan styling dan variant yang dimilikinya.
+- [ ] Layout desktop, tablet, dan mobile disusun secara sengaja.
+- [ ] Keyboard focus, kontras, dan perilaku reduced motion telah dipertimbangkan.
+- [ ] Gambar telah dioptimalkan dan memiliki alternative text yang sesuai.
+- [ ] Desain menghindari pola generik yang disebutkan di atas.
+- [ ] Halaman telah diperiksa secara visual di browser pada ukuran viewport yang mewakili.
 
 ---
 
-This document defines visual direction. `ROADMAP.md` remains the source of truth for implementation stages and technical progress.
+Dokumen ini menetapkan arah visual. `ROADMAP.md` tetap menjadi acuan utama untuk tahapan implementasi dan progres teknis.

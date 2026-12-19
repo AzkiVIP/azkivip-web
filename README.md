@@ -1,44 +1,44 @@
 # AzkiVIP Web
 
-The foundation repository for the **AzkiVIP personal portfolio website**.
+Repositori fondasi untuk **situs portofolio pribadi AzkiVIP**.
 
-The site is intended to present AzkiVIP's creative work — especially Minecraft visual production — alongside selected creative-technology projects.
+Situs ini dirancang untuk menampilkan karya kreatif AzkiVIP — terutama produksi visual Minecraft — bersama proyek-proyek teknologi kreatif pilihan.
 
-## Repository contents
+## Isi repositori
 
 ```text
 /
 ├── assets/
-│   ├── images/       # Creator artwork and visual assets
-│   └── icons/        # SVG brand and interface icons
-├── AGENTS.md         # Instructions for coding agents
-├── DESIGN.md         # Visual direction and design rules
-├── README.md         # Repository overview
-└── ROADMAP.md        # Implementation stages and acceptance criteria
+│   ├── images/       # Karya kreator dan aset visual
+│   └── icons/        # Ikon SVG untuk brand dan antarmuka
+├── AGENTS.md         # Instruksi untuk coding agent
+├── DESIGN.md         # Arah visual dan aturan desain
+├── README.md         # Gambaran umum repositori
+└── ROADMAP.md        # Tahapan implementasi dan kriteria penerimaan
 ```
 
-## Project documents
+## Dokumentasi proyek
 
-- [DESIGN.md](DESIGN.md) — brand direction, visual principles, color, typography, layout, and design acceptance checklist.
-- [ROADMAP.md](ROADMAP.md) — implementation stages, scope, status, and technical acceptance criteria.
-- [AGENTS.md](AGENTS.md) — repository-specific instructions for coding agents.
+- [DESIGN.md](DESIGN.md) — arah brand, prinsip visual, warna, tipografi, layout, dan checklist penerimaan desain.
+- [ROADMAP.md](ROADMAP.md) — tahapan implementasi, cakupan, status, dan kriteria penerimaan teknis.
+- [AGENTS.md](AGENTS.md) — instruksi khusus repositori untuk coding agent.
 
-## Technical direction
+## Arah teknis
 
-The current roadmap specifies a framework-free implementation using HTML, CSS, and Vanilla JavaScript. Keep runtime dependencies minimal unless the owner explicitly approves a change.
+Roadmap saat ini menetapkan implementasi tanpa framework menggunakan HTML, CSS, dan Vanilla JavaScript. Pertahankan runtime dependencies seminimal mungkin kecuali pemilik proyek secara eksplisit menyetujui perubahan.
 
-This repository currently contains no website entry point or runnable application. Do not assume a local preview, build, or test command exists until implementation files are added.
+Saat ini repositori belum memiliki entry point situs atau aplikasi yang dapat dijalankan. Jangan menganggap perintah preview lokal, build, atau test sudah tersedia sebelum file implementasi ditambahkan.
 
-## Local preview
+## Preview lokal
 
-There is no website entry point to preview yet. Once an `index.html` is added, the repository can be served locally with:
+Belum ada entry point situs yang dapat di-preview. Setelah `index.html` ditambahkan, repositori dapat dijalankan melalui server lokal dengan perintah:
 
 ```bash
 python -m http.server 8000
-``
+```
 
-Then open `http://localhost:8000/`.
+Kemudian buka `http://localhost:8000/` di browser.
 
-## Scope
+## Cakupan proyek
 
-This repository is for the creator's portfolio and related projects. Backend services, accounts, commerce, payment processing, and protected downloads are not implemented by this foundation.
+Repositori ini ditujukan untuk portofolio kreator dan proyek-proyek terkait. Layanan backend, akun, commerce, pemrosesan pembayaran, dan unduhan yang dilindungi belum menjadi bagian dari fondasi ini.
