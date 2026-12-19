@@ -1,1 +1,0 @@
-.works-section{background:var(--background)}.works-grid{display:grid;grid-template-columns:1.18fr .82fr;gap:18px;align-items:start}.works-empty{grid-column:1/-1;margin:0;padding:26px 0;border-block:1px solid var(--border);color:var(--muted-text);font-size:13px;line-height:1.7}@media(max-width:700px){.works-grid{grid-template-columns:1fr;gap:14px}}
